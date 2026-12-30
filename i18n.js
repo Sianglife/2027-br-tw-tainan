@@ -138,9 +138,9 @@ function t(key, values = {}) {
 
 // Match published event fields to their Portuguese translations.
 const translatedTrip = {
- train:["Trem expresso Tze-Chiang nº 105","Partida às 10:30 e chegada à estação de Tainan às 11:26. Estação de origem a confirmar.",""],
- station:["Estação de Tainan","Chegada à cidade histórica e início da caminhada em direção à Torre Chihkan.","Cerca de 15 min a pé em direção à Torre Chihkan (roteiro original)."],
- pump:["Bomba d’água da época da administração japonesa","Uma pequena atração à beira da rua: podemos observar a bomba d’água da época da administração japonesa durante a caminhada.","Cerca de 5 min a pé até a Torre Chihkan (roteiro original)."],
+ train:["Trem expresso Tze-Chiang nº 105","Partida às 10:30 e chegada à estação de Tainan às 11:26.",""],
+ station:["Estação de Tainan","Chegada à cidade histórica e início da caminhada em direção à Torre Chihkan.","Cerca de 15 min a pé em direção à Torre Chihkan."],
+ pump:["Bomba d’água da época da administração japonesa","Uma pequena atração à beira da rua: podemos observar a bomba d’água da época da administração japonesa durante a caminhada.","Cerca de 5 min a pé até a Torre Chihkan."],
  chihkan:["Torre Chihkan (赤崁樓)","Conhecida anteriormente como Forte Provintia, construído durante o período holandês, passou por transformações nas épocas Qing e japonesa. Observe os vestígios das muralhas, os pavilhões e as diferentes camadas da história de Tainan.",""],
  temple:["Templo Oficial do Deus da Guerra e Grande Templo Datianhou","O primeiro é dedicado a Guan Yu, o Deus da Guerra. O Grande Templo Datianhou, antiga residência do príncipe de Ningjing, passou a ser dedicado a Mazu durante a dinastia Qing. Os dois templos revelam a religiosidade, as esculturas e a tradição de culto oficial da cidade.",""],
  lunch:["Almoço nos arredores da Torre Chihkan","Escolher livremente um lugar para almoçar perto da Torre Chihkan. O restaurante será combinado pelo grupo.",""],

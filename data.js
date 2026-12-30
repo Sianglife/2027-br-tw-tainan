@@ -15,9 +15,9 @@ const trip = {
   ]}
  }, days:[
  [
- {id:"train",time:"10:30–11:26",name:"105 次自強號",kind:"交通",desc:"10:30 出發，11:26 抵達臺南車站。出發站待確認。",place:"臺南車站",note:""},
- {id:"station",time:"11:26",name:"臺南車站",kind:"交通",desc:"抵達府城，準備步行往赤崁樓。",place:"臺南車站",note:"步行往赤崁樓，約 15 分（原行程）"},
- {id:"pump",time:"",name:"日治時期抽水器",kind:"歷史",desc:"步行途中經過的路旁小景點，可順路觀察日治時期的抽水器。",place:"臺南 日治時期抽水器",mapQuery:"22.9965139,120.2036972",mapUrl:"https://maps.app.goo.gl/ktUbhZpqwgBbeF4d9",note:"步行約 5 分至赤崁樓（原行程）"},
+ {id:"train",time:"10:30–11:26",name:"105 次自強號",kind:"交通",desc:"10:30 出發，11:26 抵達臺南車站。",place:"臺南車站",note:""},
+ {id:"station",time:"11:26",name:"臺南車站",kind:"交通",desc:"抵達府城，準備步行往赤崁樓。",place:"臺南車站",note:"步行往赤崁樓，約 15 分"},
+ {id:"pump",time:"",name:"日治時期抽水器",kind:"歷史",desc:"步行途中經過的路旁小景點，可順路觀察日治時期的抽水器。",place:"臺南 日治時期抽水器",mapQuery:"22.9965139,120.2036972",mapUrl:"https://maps.app.goo.gl/ktUbhZpqwgBbeF4d9",note:"步行約 5 分至赤崁樓"},
  {id:"chihkan",time:"12:00",name:"赤崁樓",kind:"古蹟",desc:"前身為荷蘭時期普羅民遮城，後經歷清代及日治時期的變遷。可觀察城牆遺構、樓閣與府城歷史的層疊。",place:"臺南 赤崁樓",photo:"chihkan",note:""},
  {id:"temple",time:"12:30",name:"臺灣祀典武廟、祀典大天后宮",kind:"古蹟",desc:"武廟主祀關聖帝君；大天后宮原為寧靖王府，清代改祀媽祖。兩座廟宇展示府城信仰、雕刻與官祀文化。",place:"臺南 祀典武廟",places:["臺南 祀典武廟","臺南 祀典大天后宮"],photo:"temple",note:""},
  {id:"lunch",time:"13:00",name:"赤崁樓附近覓食",kind:"美食",desc:"在赤崁樓周邊自由用餐，餐廳待同行者討論。",place:"臺南 赤崁樓 美食",note:""},
