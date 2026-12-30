@@ -81,7 +81,6 @@ function render(){
  $("#hotelStatus").replaceChildren(link(t(state.hotel),state.hotelMapUrl,"hotel-link"));
  $("#maxTrainFare").textContent="NT$ "+maxRoundTripFare()+" / "+t("人");
  $("#trainFareDetail").textContent=t("去程最高 NT$ {out}・回程最高 NT$ {back}",{out:highestTrainFare(state.trainAlternatives.train),back:highestTrainFare(state.trainAlternatives.return)});
- $("#notesStatus").textContent=state.notes||t("回程車次、餐廳、門票等");
  $("#optionalStatus").textContent=t(state.optional?"保留二鯤鯓炮臺備選行程":"（備選已略過）");
  renderMap();
 }
