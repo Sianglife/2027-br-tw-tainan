@@ -66,7 +66,7 @@ function render(){
  $("#dayLabel").textContent=day===0?t("1 月 4 日 · 星期一"):t("1 月 5 日 · 星期二");
  $("#dayTitle").textContent=day===0?t("府城舊城散步"):t("安平港灣巡禮");
  $("#dayCount").textContent=t("{n} 個行程節點",{n:activeList().length})+(state.optional?"":t("（備選已略過）"));
- const callout=$("#dayNote");callout.replaceChildren();const icon=node("span",null,day===0?"▣":"◉");icon.setAttribute("aria-hidden","true");const body=node("div");body.append(node("strong",null,day===0?t("行李安排還需確認"):t("安平的彈性行程")),node("p",null,day===0?(state.bag==="carry"?t("已選擇隨身攜帶行李。"):state.bag==="hotel"?t("已選擇先到飯店寄放，原始行程未自動調整。"):t("行李怎麼處理？是否方便攜帶？")):t("14:30 二鯤鯓炮臺視時間決定；返程安排尚待確認。")));callout.append(icon,body);
+ const callout=$("#dayNote");callout.replaceChildren();const icon=node("span",null,day===0?"▣":"◉");icon.setAttribute("aria-hidden","true");const body=node("div");body.append(node("strong",null,day===0?t("行李安排還需確認"):t("安平的彈性行程")),node("p",null,day===0?(state.bag==="carry"?t("已選擇隨身攜帶行李。"):state.bag==="hotel"?t("已選擇先到飯店寄放，原始行程未自動調整。"):t("行李怎麼處理？是否方便攜帶？")):t("14:30 二鯤鯓炮臺視時間決定。")));callout.append(icon,body);
  const timeline=$("#timeline");timeline.replaceChildren();
  activeList().forEach(e=>{
  let row=node("article","event");let time=node("div","clock"+(!e.time?" unknown":""),e.time||t("時間未定"));row.append(time,node("span","dot"));

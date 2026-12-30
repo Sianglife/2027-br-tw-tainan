@@ -118,7 +118,7 @@ const ptBR = {
  "已選擇隨身攜帶行李。":"Foi decidido levar as mochilas durante o passeio.",
  "已選擇先到飯店寄放，原始行程未自動調整。":"Foi decidido deixar a bagagem no hotel primeiro. O roteiro original não foi alterado automaticamente.",
  "直接背著包包走，或先到飯店寄放？":"Vamos levar as mochilas ou deixá-las no hotel antes do passeio?",
- "14:30 二鯤鯓炮臺視時間決定；返程安排尚待確認。":"Às 14:30, visitaremos o Forte Eterno se houver tempo. A viagem de volta ainda precisa ser combinada.",
+ "14:30 二鯤鯓炮臺視時間決定。":"Às 14:30, visitaremos o Forte Eterno se houver tempo.",
  "時間未定":"A definir",
  "備選":"Opcional",
  "已略過":"Ocultado",
