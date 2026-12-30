@@ -4,11 +4,14 @@
 
 
 /* Language selector and long Portuguese labels */
-.top #language{width:auto;max-width:12rem;min-height:40px;font-size:.88rem}
+.top #language{min-width:44px;min-height:44px;font-size:.92rem;font-weight:800;padding:8px 11px}
 html[lang="pt-BR"] h1{font-size:clamp(2.2rem,4.5vw,3.85rem);letter-spacing:-.035em}
 html[lang="pt-BR"] .hero-meta{gap:7px}
 html[lang="pt-BR"] .tab{gap:10px}
 html[lang="pt-BR"] .clock.unknown{font-size:.73rem}
 html[lang="pt-BR"] .panel-title{flex-wrap:wrap}
 html[lang="pt-BR"] .button{white-space:normal}
-@media(max-width:560px){.top{flex-wrap:wrap}.top nav{width:100%;flex-wrap:wrap;justify-content:flex-start}.top #language{max-width:10.5rem}.tab .date{flex-shrink:0}html[lang="pt-BR"] .tab{gap:6px;font-size:.79rem}html[lang="pt-BR"] .tab .date{font-size:1.1rem}}
+@media(max-width:560px){.top{flex-wrap:wrap}.top nav{width:100%;flex-wrap:wrap;justify-content:flex-start}.top #language{min-width:44px}.tab .date{flex-shrink:0}html[lang="pt-BR"] .tab{gap:6px;font-size:.79rem}html[lang="pt-BR"] .tab .date{font-size:1.1rem}}
+
+/* Read-only trip information */
+.trip-details{margin:0;display:grid;gap:4px}.trip-details dt{font-weight:700;font-size:.88rem;margin-top:8px}.trip-details dd{margin:0;color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}.trip-details dt:first-child{margin-top:0}#export{margin-top:8px}

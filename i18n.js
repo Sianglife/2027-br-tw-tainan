@@ -9,19 +9,29 @@ function resolveLanguage(value) {
 }
 const lang = resolveLanguage(new URLSearchParams(location.search).get("lang"));
 const isPortuguese = lang === "pt-BR";
+function itineraryUrl(href, language) {
+ const url = new URL(href);
+ url.searchParams.set("lang", resolveLanguage(language));
+ url.searchParams.delete("edit");
+ url.hash = "";
+ return url;
+}
+function languageToggle(language) {
+ return language === "pt-BR"
+  ? {label:"中", target:"zh-TW", title:"切換為繁體中文", locale:"zh-Hant-TW"}
+  : {label:"PT", target:"pt-BR", title:"Mudar para português (Brasil)", locale:"pt-BR"};
+}
 const ptBR = {
  "臺南・府城漫遊":"Tainan · Passeio pela cidade histórica",
  "2027.01.04–01.05 臺南兩天一夜的互動旅行行程":"Roteiro interativo de dois dias e uma noite em Tainan, 04–05/01/2027",
  "府城漫遊":"Passeio por Tainan",
  "分享行程":"Compartilhar roteiro",
- "編輯行程":"Editar roteiro",
  "2027 年 1 月 4 日（一）— 1 月 5 日（二）":"4 de janeiro (segunda) — 5 de janeiro (terça), 2027",
  "臺南":"Tainan",
  "從赤崁樓的歷史街廓，到安平的港灣風景。":"Das ruas históricas da Torre Chihkan à paisagem portuária de Anping.",
  "兩天一夜，與朋友慢慢走讀府城。":"Dois dias e uma noite para explorar Tainan com os amigos, sem pressa.",
  "兩日行程":"Roteiro de 2 dias",
  "府城・安平":"Centro histórico · Anping",
- "可共同討論修改":"Planejamento em grupo",
  "赤崁樓建築外觀":"Vista externa da Torre Chihkan",
  "赤崁樓・府城古蹟":"Torre Chihkan · Patrimônio histórico",
  "切換行程日期":"Selecionar dia do roteiro",
@@ -30,8 +40,6 @@ const ptBR = {
  "TUE":"TER",
  "府城舊城散步":"Passeio pelo centro histórico",
  "安平港灣巡禮":"Passeio pelo porto de Anping",
- "拖曳行程卡片排序，或使用上下移動按鈕。所有修改會自動儲存在這個瀏覽器。":"Arraste os cartões para reorganizar o roteiro ou use os botões de mover para cima e para baixo. As alterações são salvas automaticamente neste navegador.",
- "＋ 新增行程":"+ Adicionar atividade",
  "行程地圖":"Mapa do roteiro",
  "地點定位":"Localização",
  "Google Maps 景點地圖":"Mapa dos pontos turísticos no Google Maps",
@@ -48,12 +56,8 @@ const ptBR = {
  "其他待討論事項":"Outros assuntos a combinar",
  "回程車次、餐廳、門票等":"Trem de volta, restaurantes, ingressos etc.",
  "保留二鯤鯓炮臺備選行程":"Manter o Forte Eterno como atividade opcional",
- "行程管理":"Gerenciar roteiro",
- "修改會保留在目前瀏覽器。分享連結會攜帶當下的行程副本，不會即時同步。":"As alterações ficam neste navegador. O link compartilhado contém uma cópia do roteiro, sem sincronização em tempo real.",
  "複製分享連結":"Copiar link do roteiro",
  "匯出 JSON":"Exportar JSON",
- "匯入 JSON":"Importar JSON",
- "還原原始行程":"Restaurar roteiro original",
  "府城漫遊 · 2027":"Passeio por Tainan · 2027",
  "景點資料與照片來源":"Fontes das informações e das fotos",
  "景點歷史概述參考":"Informações históricas baseadas no",
@@ -81,8 +85,6 @@ const ptBR = {
  "儲存":"Salvar",
  "不是有效的府城漫遊行程檔案":"Arquivo de roteiro inválido",
  "行程名稱不得為空":"O nome da atividade não pode ficar em branco",
- "已儲存在目前瀏覽器":"Salvo neste navegador",
- "瀏覽器儲存不可用，請匯出 JSON 備份。":"O armazenamento local não está disponível. Exporte um arquivo JSON como backup.",
  "公車前往安平":"Ônibus para Anping",
  "步行路線 {n}":"Trajeto a pé {n}",
  "尚無可定位的景點":"Nenhum ponto com localização",
@@ -102,35 +104,18 @@ const ptBR = {
  "已略過":"Ocultado",
  "地圖定位":"Ver no mapa",
  "導航":"Como chegar",
- "上移":"Mover para cima",
- "下移":"Mover para baixo",
- "修改":"Editar",
- "刪除":"Excluir",
- "確定刪除「{name}」？":"Excluir a atividade “{name}”?",
  "{name}景點照片":"Foto de {name}",
- "完成編輯":"Concluir edição",
  "寄放行李可能影響上午行程，請另外修改時間。":"Deixar a bagagem no hotel pode afetar o roteiro da manhã; ajuste os horários se necessário.",
  "不另安排寄放行李。":"Não será necessário deixar a bagagem em outro local.",
  "尚未決定，請與同行者確認。":"Ainda não decidido. Combine com os demais viajantes.",
- "新增行程":"Adicionar atividade",
  "請填寫行程名稱":"Informe o nome da atividade",
  "已匯出行程":"Roteiro exportado",
  "檔案過大":"Arquivo muito grande",
- "匯入後將取代目前行程，確定？":"A importação substituirá o roteiro atual. Continuar?",
- "行程已匯入":"Roteiro importado",
- "匯入失敗：{error}":"Falha ao importar: {error}",
- "確定清除目前修改並還原原始行程？":"Deseja descartar as alterações e restaurar o roteiro original?",
- "已還原原始行程":"Roteiro original restaurado",
  "分享連結已複製":"Link compartilhável copiado",
  "複製行程分享連結（對方開啟後可另存副本）":"Copie o link do roteiro (quem abrir poderá salvar uma cópia)",
  "無法建立分享連結，請使用 JSON 匯出":"Não foi possível criar o link. Exporte o roteiro em JSON.",
  "連結過大":"Link muito grande",
  "無效分享格式":"Formato de compartilhamento inválido",
- "這是一份同行者分享的行程。是否載入並取代目前瀏覽器保留的行程？":"Este roteiro foi compartilhado por outro viajante. Deseja carregá-lo e substituir o roteiro salvo neste navegador?",
- "已載入分享行程":"Roteiro compartilhado carregado",
- "無法讀取分享連結，請請同行者提供 JSON":"Não foi possível abrir o link. Peça ao outro viajante o arquivo JSON.",
- "葡語內容修改只會更新葡語文字，時間、順序與地圖共用。":"As alterações no texto em português não substituem o texto em chinês. Horários, ordem e localização são compartilhados.",
- "自行新增或修改的文字不會自動翻譯。":"Textos adicionados ou modificados por você não são traduzidos automaticamente.",
  "祀典大天后宮":"Grande Templo da Imperatriz do Céu (Datianhou)",
  "西門淺草":"Ximen Asakusa",
  "西市場":"Mercado Oeste",
@@ -144,8 +129,7 @@ function t(key, values = {}) {
  return message.replace(/\{(\w+)\}/g, (match, name) => Object.hasOwn(values, name) ? String(values[name]) : match);
 }
 
-// The original itinerary remains the source of truth. Each translation is
-// matched to the original field, so changed Chinese content never displays a stale translation.
+// Match published event fields to their Portuguese translations.
 const translatedTrip = {
  train:["Trem expresso Tze-Chiang nº 105","Partida às 10:30 e chegada à estação de Tainan às 11:26. Estação de origem a confirmar.",""],
  station:["Estação de Tainan","Chegada à cidade histórica e início da caminhada em direção à Torre Chihkan.","Cerca de 15 min a pé em direção à Torre Chihkan (roteiro original)."],
@@ -175,7 +159,6 @@ const originalEvents = new Map(trip.days.flat().map(event => [event.id, event]))
 const localizedFields = ["name", "desc", "note"];
 function eventText(event, field) {
  if (!isPortuguese) return event[field] || "";
- if (typeof event.pt?.[field] === "string") return event.pt[field];
  const original = originalEvents.get(event.id);
  const fieldIndex = localizedFields.indexOf(field);
  if (original && event[field] === original[field] && fieldIndex !== -1) {
@@ -206,13 +189,11 @@ function localizeStatic() {
  });
  // The hero heading is composed of three nodes; use a natural Portuguese title.
  if (isPortuguese) document.querySelector("h1").textContent = t("臺南・府城漫遊");
- const select = document.querySelector("#language");
- select.value = lang;
- select.addEventListener("change", () => {
-  const url = new URL(location.href);
-  url.searchParams.set("lang", select.value);
-  location.assign(url.href);
- });
- const hint = document.querySelector("#translationHint");
- hint.hidden = !isPortuguese;
+ const toggle = document.querySelector("#language");
+ const next = languageToggle(lang);
+ toggle.textContent = next.label;
+ toggle.setAttribute("aria-label", next.title);
+ toggle.setAttribute("title", next.title);
+ toggle.setAttribute("lang", next.locale);
+ toggle.addEventListener("click", () => location.assign(itineraryUrl(location.href,next.target).href));
 }
