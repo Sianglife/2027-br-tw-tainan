@@ -5,6 +5,8 @@ const storageKey="tainan-trip-v1";
 const categories=["古蹟","歷史","交通","美食","散步","休息","其他"];
 const photoNames=new Set(["chihkan","temple","hayashi","confucius","shennong","oldstreet","deji","anping","anpingtemple","eternal"]);
 const photoPath=name=>"images/"+name+(["anping","deji"].includes(name)?".jpg":".png");
+const canEdit=new URLSearchParams(location.search).get("edit")==="true";
+for(const id of ["editTop","editToggle","import","reset"]) $("#"+id).hidden=!canEdit;
 let state=clone(trip), day=0, editing=false, selected="", editIndex=-1, dragging=-1;
 const clean=(val,len=800)=>typeof val==="string"?val.slice(0,len):"";
 function validate(v){
@@ -79,6 +81,7 @@ function render(){
  row.append(card);timeline.append(row);
  });
  $("#add").hidden=!editing;$("#editingHint").hidden=!editing;$("#editToggle").textContent=editing?t("完成編輯"):t("編輯行程");$("#editTop").textContent=editing?t("完成編輯"):t("編輯行程");
+ for(const id of ["bag","hotel","notes","optional"]) $("#"+id).disabled=!canEdit;
  $("#bag").value=state.bag;$("#hotel").value=state.hotel;$("#notes").value=state.notes;$("#optional").checked=state.optional;
  $("#bagHint").textContent=state.bag==="hotel"?t("寄放行李可能影響上午行程，請另外修改時間。"):state.bag==="carry"?t("不另安排寄放行李。"):t("尚未決定，請與同行者確認。");
  renderMap();
@@ -96,7 +99,7 @@ $("#editForm").addEventListener("submit",ev=>{ev.preventDefault();let f=ev.curre
  }e.places=f.elements.places.value.split("\n").map(s=>s.trim()).filter(Boolean);e.optional=f.elements.optional.checked;if(editIndex<0)state.days[day].push(e);else state.days[day][editIndex]=e;$("#editor").close();persist();render()});
 for(const id of ["closeDialog","cancel"])$("#"+id).onclick=()=>$("#editor").close();
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{day=Number(b.dataset.day);selected="";render()});
-function toggleEdit(){editing=!editing;render();if(editing)$("#dayTitle").scrollIntoView({behavior:"smooth",block:"center"})}
+function toggleEdit(){if(!canEdit)return;editing=!editing;render();if(editing)$("#dayTitle").scrollIntoView({behavior:"smooth",block:"center"})}
 $("#editTop").onclick=$("#editToggle").onclick=toggleEdit;$("#add").onclick=()=>openEditor(-1);
 $("#bag").onchange=e=>{state.bag=e.target.value;persist();render()};
 $("#hotel").oninput=e=>{state.hotel=e.target.value;persist()};$("#hotel").onchange=()=>renderMap();
@@ -109,7 +112,7 @@ $("#reset").onclick=()=>{if(confirm(t("確定清除目前修改並還原原始�
 function b64(bytes){let s="";for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 function unb64(s){return Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))}
 async function share(){
- try{let bytes=new TextEncoder().encode(JSON.stringify(state)),format="raw";if("CompressionStream" in window){bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());format="gz"}let url=new URL(location.href);url.searchParams.set("lang",lang);url.hash="trip="+format+"."+b64(bytes);if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(url.href);toast(t("分享連結已複製"));return}catch{}}prompt(t("複製行程分享連結（對方開啟後可另存副本）"),url.href)}catch(err){toast(t("無法建立分享連結，請使用 JSON 匯出"))}
+ try{let bytes=new TextEncoder().encode(JSON.stringify(state)),format="raw";if("CompressionStream" in window){bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());format="gz"}let url=new URL(location.href);url.searchParams.set("lang",lang);url.searchParams.delete("edit");url.hash="trip="+format+"."+b64(bytes);if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(url.href);toast(t("分享連結已複製"));return}catch{}}prompt(t("複製行程分享連結（對方開啟後可另存副本）"),url.href)}catch(err){toast(t("無法建立分享連結，請使用 JSON 匯出"))}
 }
 $("#share").onclick=$("#shareTop").onclick=share;
 async function start(){
