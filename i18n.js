@@ -153,7 +153,7 @@ const translatedTrip = {
  hotel:["Lakeshore Hotel Tainan (descanso)","",""],
  dinner:["Jantar em Ximen Asakusa, Mercado Oeste, Rua Guohua, Fu Sheng Hao e Dandan Hamburger","Explorar os mercados históricos e as barracas de comida da cidade. Escolher onde comer de acordo com os horários de funcionamento e a preferência do grupo.",""],
  shennong:["Passeio pela Rua Shennong (神農街)","Rua histórica na antiga região dos Cinco Canais. À noite, as luzes iluminam as fachadas antigas, criando um ótimo ambiente para caminhar e fotografar.",""],
- bus:["Forte de Anping (Rua Anbei)","Ir de ônibus até o ponto Forte de Anping (Rua Anbei), onde desembarcaremos. O ponto de embarque, os horários e a duração do trajeto ainda precisam ser confirmados.",""],
+ bus:["Forte de Anping (Rua Anbei)","Ir de ônibus até o ponto Forte de Anping (Rua Anbei).",""],
  deji:["Antiga Casa Comercial Tait & Co. (德記洋行)","Importante estabelecimento comercial estrangeiro após a abertura do porto de Anping. O prédio branco com arcadas guarda a memória do comércio portuário do século XIX.",""],
  anping:["Forte de Anping (安平古堡)","Antigo Forte Zeelandia, construído pelos holandeses no século XVII. As muralhas de tijolos remanescentes e a torre de observação reconstruída revelam diferentes períodos da história de Anping.",""],
  oldstreet:["Rua histórica de Anping / sopa de carne bovina / almoço","Passear pelas pequenas ruas e lojas de Anping e escolher sopa de carne bovina ou outra opção de almoço conforme a situação no local.","Decidiremos onde comer na hora."],
