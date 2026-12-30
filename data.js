@@ -1,5 +1,19 @@
 const trip = {
- version:1, bag:"pending", hotel:"", notes:"", optional:true, days:[
+ version:1, bag:"pending", hotel:"煙波飯店台南館", hotelMapUrl:"https://maps.app.goo.gl/ym69YKj33KyAu7CP7", notes:"", optional:true,
+ trainAlternatives:{
+  train:{date:"2027-01-04",route:"斗南 → 臺南",options:[
+   {number:"115",type:"自強號",line:"山線",departure:"12:26",arrival:"13:25",minutes:59,fare:274,marked:true},
+   {number:"171",type:"普悠瑪",line:"海線",departure:"13:00",arrival:"14:01",minutes:61,fare:274,marked:true},
+   {number:"3207",type:"區間車",line:"山線",departure:"13:29",arrival:"14:56",minutes:87,fare:176},
+   {number:"121",type:"新自強",line:"山線",departure:"14:06",arrival:"15:01",minutes:55,fare:274,marked:true},
+   {number:"3217",type:"區間車",line:"山線",departure:"14:18",arrival:"15:47",minutes:89,fare:176}
+  ]},
+  return:{date:"2027-01-05",route:"臺南 → 斗南",options:[
+   {number:"134",type:"自強號",line:"山線",departure:"15:06",arrival:"16:06",minutes:60,fare:274},
+   {number:"1038",type:"區間快",line:"海線",departure:"15:50",arrival:"17:10",minutes:80,fare:176},
+   {number:"3218",type:"區間車",line:"山線",departure:"15:55",arrival:"17:38",minutes:103,fare:176}
+  ]}
+ }, days:[
  [
  {id:"train",time:"10:30–11:26",name:"105 次自強號",kind:"交通",desc:"10:30 出發，11:26 抵達臺南車站。出發站待確認。",place:"臺南車站",note:""},
  {id:"station",time:"11:26",name:"臺南車站",kind:"交通",desc:"抵達府城，準備步行往赤崁樓。",place:"臺南車站",note:"步行往赤崁樓，約 15 分（原行程）"},
@@ -13,7 +27,7 @@ const trip = {
  {id:"confucius",time:"16:00",name:"臺南孔廟",kind:"古蹟",desc:"明鄭時期創建的孔廟，是臺灣早期儒學教育的重要據點，素有「全臺首學」之稱。",place:"臺南孔廟",photo:"confucius",note:""},
  {id:"bridge",time:"16:40",name:"臺南神社成功橋遺址",kind:"歷史",desc:"日治時期臺南神社周邊遺構，見證城市公共空間與祭祀場域的變化。",place:"臺南神社成功橋遺址",note:""},
  {id:"gate",time:"17:00",name:"臺灣府城 大南門（寧南門）",kind:"古蹟",desc:"清代府城城門之一，從城樓與城牆想像昔日府城的城郭與防禦格局。",place:"臺南 大南門",note:""},
- {id:"hotel",time:"",name:"飯店休息",kind:"休息",desc:"飯店位置與寄放行李安排尚待確認。",place:"",note:""},
+ {id:"hotel",time:"",name:"煙波飯店台南館（休息）",kind:"休息",desc:"住宿飯店已確認；行李寄放與入住時間仍待確認。",place:"煙波飯店台南館",note:""},
  {id:"dinner",time:"18:30",name:"西門淺草、西市場、國華街、富盛號、丹丹漢堡覓食",kind:"美食",desc:"走進府城老市場與街坊小吃聚落，依當天店家營業時間和同行者喜好選擇。",place:"臺南 國華街",places:["臺南 西門淺草","臺南 西市場","臺南 國華街","臺南 富盛號","臺南 丹丹漢堡"],note:"店家分店、營業時間待確認。"},
  {id:"shennong",time:"20:00",name:"神農街散步",kind:"散步",desc:"昔日五條港一帶的老街，夜晚燈光映照老屋門面，適合慢慢步行與拍照。",place:"臺南 神農街",photo:"shennong",note:""}
  ],[
@@ -24,5 +38,5 @@ const trip = {
  {id:"anpingtemple",time:"13:00",name:"安平開臺天后宮",kind:"古蹟",desc:"安平重要的媽祖信仰中心，反映港口聚落與海洋文化的歷史。",place:"臺南 安平開臺天后宮",photo:"anpingtemple",note:""},
  {id:"waterfront",time:"14:00",name:"港濱歷史公園／安億公園",kind:"散步",desc:"沿港灣綠地與步道漫遊，在水岸景色中放慢腳步。",place:"臺南 港濱歷史公園",places:["臺南 港濱歷史公園","臺南 安億公園"],note:""},
  {id:"eternal",time:"14:30",name:"二鯤鯓炮臺",kind:"古蹟",desc:"又稱億載金城，清代為加強海防所建的西式砲臺，具有護城河及厚實城垣。",place:"臺南 億載金城",photo:"eternal",optional:true,note:"如果不會太晚，再前往參觀。"},
- {id:"return",time:"",name:"返程",kind:"交通",desc:"回程車次、出發時間及交通方式待確認。",place:"",note:""}
+ {id:"return",time:"",name:"返程",kind:"交通",desc:"返程車次尚未決定；下方為臺南往斗南的備選車次。",place:"",note:""}
  ]]};

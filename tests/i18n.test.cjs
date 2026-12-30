@@ -56,3 +56,16 @@ assert.equal(portuguese.run('placeFor(trip.days[0][3])'),"臺南 赤崁樓");
 assert.doesNotMatch(source("index.html"),/<(?:input|select|textarea|dialog)\b|id="(?:add|editTop|editToggle|import|reset)"/);
 assert.doesNotMatch(source("app.js"),/localStorage|dragstart|canEdit|editForm/);
 console.log("Passed: language toggle, URL aliases and fallbacks, 23 bilingual events, canonical sharing and read-only itinerary.");
+
+assert.equal(portuguese.run("state.hotel"),"煙波飯店台南館");
+assert.equal(portuguese.run('mapUrlFor(state.days[0].find(e=>e.id==="hotel"))'),"https://maps.app.goo.gl/ym69YKj33KyAu7CP7");
+assert.equal(portuguese.run("state.trainAlternatives.train.options.length"),5);
+assert.equal(portuguese.run("state.trainAlternatives.return.options.length"),3);
+assert.equal(portuguese.run("state.trainAlternatives.train.options.filter(e=>e.marked).map(e=>e.number).join(',')"),"115,171,121");
+assert.equal(portuguese.run("maxRoundTripFare()"),548);
+assert.equal(portuguese.run('eventText(state.days[0].find(e=>e.id==="hotel"),"name")'),"Lakeshore Hotel Tainan (descanso)");
+assert.equal(portuguese.run('eventText(state.days[1].find(e=>e.id==="return"),"desc")'),"O trem de volta ainda não foi definido; veja abaixo as alternativas de Tainan para Dounan.");
+assert.equal(portuguese.run('t("行李怎麼處理？是否方便攜帶？")'),"O que fazer com a bagagem? É fácil levá-la durante o passeio?");
+assert.equal(portuguese.run('state.days[0][0].time'),"10:30–11:26");
+assert.equal(portuguese.run('t("去程最高 NT$ {out}・回程最高 NT$ {back}",{out:274,back:274})'),"Ida: até NT$ 274 · Volta: até NT$ 274");
+console.log("Passed: hotel navigation, luggage, eight alternative trains, maximum round-trip fare and translations.");
