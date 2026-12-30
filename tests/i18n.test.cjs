@@ -66,7 +66,6 @@ assert.equal(portuguese.run("state.trainAlternatives.train.options.filter(e=>e.m
 assert.equal(portuguese.run("maxRoundTripFare()"),548);
 assert.equal(portuguese.run('eventText(state.days[0].find(e=>e.id==="hotel"),"name")'),"Lakeshore Hotel Tainan (descanso)");
 assert.equal(portuguese.run('eventText(state.days[1].find(e=>e.id==="return"),"desc")'),"O trem de volta ainda não foi definido; veja abaixo as alternativas de Tainan para Dounan.");
-assert.equal(portuguese.run('t("行李怎麼處理？是否方便攜帶？")'),"O que fazer com a bagagem? É fácil levá-la durante o passeio?");
 assert.equal(portuguese.run('state.days[0][0].time'),"10:30–11:26");
 assert.equal(portuguese.run('t("去程最高 NT$ {out}・回程最高 NT$ {back}",{out:274,back:274})'),"Ida: até NT$ 274 · Volta: até NT$ 274");
 console.log("Passed: hotel navigation, luggage, eight alternative trains, maximum round-trip fare and translations.");
@@ -94,3 +93,7 @@ assert.equal(portuguese.run('mapUrlFor(state.days[0].find(e=>e.id==="pump"))'),"
 assert.equal(portuguese.run('state.days[0].find(e=>e.id==="pump").mapQuery'),"22.9965139,120.2036972");
 assert.equal(load("").run('eventText(state.days[0].find(e=>e.id==="chihkan"),"note")'),"");
 assert.equal(portuguese.run('eventText(state.days[0].find(e=>e.id==="chihkan"),"note")'),"");
+
+assert.doesNotMatch(source("index.html"),/bagStatus|hotelStatus|id="export"|每人全票試算/);
+assert.doesNotMatch(source("app.js"),/bagStatus|hotelStatus|#export|行李怎麼處理？是否方便攜帶？/);
+assert.match(source("app.js"),/callout.hidden=day===0/);

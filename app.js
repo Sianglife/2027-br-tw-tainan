@@ -66,7 +66,8 @@ function render(){
  $("#dayLabel").textContent=day===0?t("1 月 4 日 · 星期一"):t("1 月 5 日 · 星期二");
  $("#dayTitle").textContent=day===0?t("府城舊城散步"):t("安平港灣巡禮");
  $("#dayCount").textContent=t("{n} 個行程節點",{n:activeList().length})+(state.optional?"":t("（備選已略過）"));
- const callout=$("#dayNote");callout.replaceChildren();const icon=node("span",null,day===0?"▣":"◉");icon.setAttribute("aria-hidden","true");const body=node("div");body.append(node("strong",null,day===0?t("行李安排還需確認"):t("安平的彈性行程")),node("p",null,day===0?(state.bag==="carry"?t("已選擇隨身攜帶行李。"):state.bag==="hotel"?t("已選擇先到飯店寄放，原始行程未自動調整。"):t("行李怎麼處理？是否方便攜帶？")):t("14:30 二鯤鯓炮臺視時間決定。")));callout.append(icon,body);
+ const callout=$("#dayNote");callout.replaceChildren();callout.hidden=day===0;
+ if(day===1){const icon=node("span",null,"◉");icon.setAttribute("aria-hidden","true");const body=node("div");body.append(node("strong",null,t("安平的彈性行程")),node("p",null,t("14:30 二鯤鯓炮臺視時間決定。")));callout.append(icon,body);}
  const timeline=$("#timeline");timeline.replaceChildren();
  activeList().forEach(e=>{
  let row=node("article","event");let time=node("div","clock"+(!e.time?" unknown":""),e.time||t("時間未定"));row.append(time,node("span","dot"));
@@ -80,21 +81,18 @@ function render(){
  if(e.photo&&photoNames.has(e.photo)){const im=node("img","event-image");im.src=photoPath(e.photo);im.alt=t("{name}景點照片",{name:eventText(e,"name")});im.loading="lazy";card.append(im)}
  row.append(card);timeline.append(row);
  });
- $("#bagStatus").textContent=t("行李怎麼處理？是否方便攜帶？");
- $("#hotelStatus").replaceChildren(link(t(state.hotel),state.hotelMapUrl,"hotel-link"));
  $("#maxTrainFare").textContent="NT$ "+maxRoundTripFare()+" / "+t("人");
  $("#trainFareDetail").textContent=t("去程最高 NT$ {out}・回程最高 NT$ {back}",{out:highestTrainFare(state.trainAlternatives.train),back:highestTrainFare(state.trainAlternatives.return)});
  $("#optionalStatus").textContent=t(state.optional?"保留二鯤鯓炮臺備選行程":"（備選已略過）");
  renderMap();
 }
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{day=Number(b.dataset.day);selected="";render()});
-$("#export").onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});let url=URL.createObjectURL(blob);let a=node("a");a.href=url;a.download="tainan-trip-2027.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast(t("已匯出行程"))};
 async function share(){
  const url=itineraryUrl(location.href,lang);
  try{
   if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(url.href);toast(t("分享連結已複製"));return}catch{}}
   prompt(t("複製分享連結"),url.href);
- }catch(err){toast(t("無法建立分享連結，請使用 JSON 匯出"))}
+ }catch(err){toast(t("無法建立分享連結"))}
 }
 $("#share").onclick=$("#shareTop").onclick=share;
 function start(){
