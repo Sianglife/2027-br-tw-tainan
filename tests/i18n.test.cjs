@@ -83,3 +83,9 @@ for(const [id,count] of [["train",5],["return",3]]){
 }
 assert.doesNotMatch(source("app.js"),/10:30 搭乘 105 次自強號/);
 console.log("Passed: both train lists default collapsed and luggage callout omits train reminder.");
+
+assert.equal(load("").run('eventText(state.days[1][0],"name")'),"安平古堡（安北路）");
+assert.equal(portuguese.run('eventText(state.days[1][0],"name")'),"Forte de Anping (Rua Anbei)");
+assert.equal(portuguese.run('placeFor(state.days[1][0])'),"安平古堡 安北路 公車站");
+assert.equal(load("").run('eventText(state.days[1].find(e=>e.id==="oldstreet"),"note")'),"用餐現場決定");
+assert.equal(portuguese.run('eventText(state.days[1].find(e=>e.id==="oldstreet"),"note")'),"Decidiremos onde comer na hora.");

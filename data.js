@@ -31,10 +31,10 @@ const trip = {
  {id:"dinner",time:"18:30",name:"西門淺草、西市場、國華街、富盛號、丹丹漢堡覓食",kind:"美食",desc:"走進府城老市場與街坊小吃聚落，依當天店家營業時間和同行者喜好選擇。",place:"臺南 國華街",places:["臺南 西門淺草","臺南 西市場","臺南 國華街","臺南 富盛號","臺南 丹丹漢堡"],note:"店家分店、營業時間待確認。"},
  {id:"shennong",time:"20:00",name:"神農街散步",kind:"散步",desc:"昔日五條港一帶的老街，夜晚燈光映照老屋門面，適合慢慢步行與拍照。",place:"臺南 神農街",photo:"shennong",note:""}
  ],[
- {id:"bus",time:"10:00",name:"搭乘公車～安平古堡（安北路）",kind:"交通",desc:"搭乘公車前往安平，實際搭車站點、班次與車程待確認。",place:"安平古堡 安北路 公車站",note:""},
+ {id:"bus",time:"10:00",name:"安平古堡（安北路）",kind:"交通",desc:"搭乘公車前往安平古堡（安北路）站，為公車下車地點；實際上車站點、班次與車程待確認。",place:"安平古堡 安北路 公車站",note:""},
  {id:"deji",time:"10:40",name:"德記洋行",kind:"古蹟",desc:"安平開港後的重要外商貿易據點，白色拱廊洋樓留存十九世紀港口貿易活動的記憶。",place:"臺南 安平 德記洋行",photo:"deji",note:""},
  {id:"anping",time:"11:00",name:"安平古堡",kind:"古蹟",desc:"前身為十七世紀荷蘭人修築的熱蘭遮城。現存磚牆與後來改建的瞭望塔，呈現安平不同時代的歷史。",place:"臺南 安平古堡",photo:"anping",note:""},
- {id:"oldstreet",time:"11:30",name:"安平老街／牛肉湯／午餐",kind:"美食",desc:"穿梭安平老街的小巷與商店，依現場情況選擇牛肉湯或其他午餐。",place:"臺南 安平老街",photo:"oldstreet",note:"用餐店家待確認。"},
+ {id:"oldstreet",time:"11:30",name:"安平老街／牛肉湯／午餐",kind:"美食",desc:"穿梭安平老街的小巷與商店，依現場情況選擇牛肉湯或其他午餐。",place:"臺南 安平老街",photo:"oldstreet",note:"用餐現場決定"},
  {id:"anpingtemple",time:"13:00",name:"安平開臺天后宮",kind:"古蹟",desc:"安平重要的媽祖信仰中心，反映港口聚落與海洋文化的歷史。",place:"臺南 安平開臺天后宮",photo:"anpingtemple",note:""},
  {id:"waterfront",time:"14:00",name:"港濱歷史公園／安億公園",kind:"散步",desc:"沿港灣綠地與步道漫遊，在水岸景色中放慢腳步。",place:"臺南 港濱歷史公園",places:["臺南 港濱歷史公園","臺南 安億公園"],note:""},
  {id:"eternal",time:"14:30",name:"二鯤鯓炮臺",kind:"古蹟",desc:"又稱億載金城，清代為加強海防所建的西式砲臺，具有護城河及厚實城垣。",place:"臺南 億載金城",photo:"eternal",optional:true,note:"如果不會太晚，再前往參觀。"},
