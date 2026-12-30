@@ -12,7 +12,7 @@ function link(label,href,cls="button"){let a=node("a",cls,label);a.href=href;a.t
 const mapSearch=p=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p);
 const mapDirections=(a,b,via=[],mode="walking")=>"https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(a)+"&destination="+encodeURIComponent(b)+"&travelmode="+mode+(via.length?"&waypoints="+encodeURIComponent(via.join("|")):"");
 function placeFor(e){return e.id==="hotel"&&state.hotel?state.hotel:e.place}
-function mapUrlFor(e){return e.id==="hotel"&&state.hotelMapUrl?state.hotelMapUrl:mapSearch(placeFor(e))}
+function mapUrlFor(e){return e.mapUrl||(e.id==="hotel"&&state.hotelMapUrl?state.hotelMapUrl:mapSearch(placeFor(e)))}
 function highestTrainFare(group){return Math.max(...group.options.map(train=>train.fare))}
 function maxRoundTripFare(){return Object.values(state.trainAlternatives).reduce((total,group)=>total+highestTrainFare(group),0)}
 function trainOptions(id){
@@ -42,7 +42,7 @@ function mapSelect(e,scroll=false){
  if(!placeFor(e))return;
  selected=e.id;let p=placeFor(e);
  $("#mapTitle").textContent=eventText(e,"name");
- const src="https://maps.google.com/maps?q="+encodeURIComponent(p)+"&t=&z=16&output=embed&hl="+encodeURIComponent(lang);
+ const src="https://maps.google.com/maps?q="+encodeURIComponent(e.mapQuery||p)+"&t=&z=16&output=embed&hl="+encodeURIComponent(lang);
  if($("#map").getAttribute("src")!==src)$("#map").src=src;
  $("#mapLink").href=mapUrlFor(e);
  document.querySelectorAll(".event-card").forEach(el=>el.classList.toggle("selected",el.dataset.id===selected));

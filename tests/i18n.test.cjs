@@ -89,3 +89,8 @@ assert.equal(portuguese.run('eventText(state.days[1][0],"name")'),"Forte de Anpi
 assert.equal(portuguese.run('placeFor(state.days[1][0])'),"安平古堡 安北路 公車站");
 assert.equal(load("").run('eventText(state.days[1].find(e=>e.id==="oldstreet"),"note")'),"用餐現場決定");
 assert.equal(portuguese.run('eventText(state.days[1].find(e=>e.id==="oldstreet"),"note")'),"Decidiremos onde comer na hora.");
+
+assert.equal(portuguese.run('mapUrlFor(state.days[0].find(e=>e.id==="pump"))'),"https://maps.app.goo.gl/ktUbhZpqwgBbeF4d9");
+assert.equal(portuguese.run('state.days[0].find(e=>e.id==="pump").mapQuery'),"22.9965139,120.2036972");
+assert.equal(load("").run('eventText(state.days[0].find(e=>e.id==="chihkan"),"note")'),"");
+assert.equal(portuguese.run('eventText(state.days[0].find(e=>e.id==="chihkan"),"note")'),"");
