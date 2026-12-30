@@ -14,6 +14,7 @@ function load(search) {
    });
    return nodes.get(selector);
   },
+  createElement(tag){return {tagName:tag.toUpperCase(),children:[],append(...children){this.children.push(...children)}}},
   querySelectorAll(){return []}
  };
  const context = vm.createContext({URLSearchParams, URL,document,location:{search},console});
@@ -69,3 +70,16 @@ assert.equal(portuguese.run('t("行李怎麼處理？是否方便攜帶？")'),"
 assert.equal(portuguese.run('state.days[0][0].time'),"10:30–11:26");
 assert.equal(portuguese.run('t("去程最高 NT$ {out}・回程最高 NT$ {back}",{out:274,back:274})'),"Ida: até NT$ 274 · Volta: até NT$ 274");
 console.log("Passed: hotel navigation, luggage, eight alternative trains, maximum round-trip fare and translations.");
+
+for(const [id,count] of [["train",5],["return",3]]){
+ for(const locale of ["","?lang=pt-BR"]){
+  const details=load(locale).run('trainOptions("'+id+'")');
+  assert.equal(details.tagName,"DETAILS");
+  assert.equal(details.open,false);
+  assert.equal(details.children[0].tagName,"SUMMARY");
+  assert.equal(details.children[0].children[1].textContent,count+(locale?" opções":" 班"));
+  assert.equal(details.children[2].children.length,count);
+ }
+}
+assert.doesNotMatch(source("app.js"),/10:30 搭乘 105 次自強號/);
+console.log("Passed: both train lists default collapsed and luggage callout omits train reminder.");
