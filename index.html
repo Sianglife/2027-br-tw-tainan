@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f0e5"><meta name="description" content="2027.01.04–01.05 臺南兩天一夜的互動旅行行程"><title>臺南・府城漫遊</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><a class="brand" href="#"><span class="seal">府</span><span>府城漫遊 <small>TAINAN WALK</small></span></a><nav><button id="shareTop" class="button primary">分享行程</button><button id="editTop" class="button">編輯行程</button></nav></header>
+<main>
+<section class="hero"><div class="hero-content"><div class="eyebrow">2027 年 1 月 4 日（一）— 1 月 5 日（二）</div><h1>臺南<span>・</span>府城漫遊</h1><p>從赤崁樓的歷史街廓，到安平的港灣風景。<br>兩天一夜，與朋友慢慢走讀府城。</p><div class="hero-meta"><span>兩日行程</span><span>府城・安平</span><span>可共同討論修改</span></div></div><div class="hero-photo"><img src="images/chihkan.png" alt="赤崁樓建築外觀"><span>赤崁樓・府城古蹟</span></div></section>
+<section class="tabs" aria-label="切換行程日期"><button class="tab active" data-day="0"><span class="date">01.04 <small>MON</small></span><span>府城舊城散步</span></button><button class="tab" data-day="1"><span class="date">01.05 <small>TUE</small></span><span>安平港灣巡禮</span></button></section>
+<div class="workspace">
+<section class="main-column">
+<div id="dayNote" class="callout"></div>
+<div class="section-heading"><div><div class="eyebrow" id="dayLabel"></div><h2 id="dayTitle"></h2><p id="dayCount"></p></div><button class="button" id="editToggle">編輯行程</button></div>
+<p id="editingHint" class="edit-hint" hidden>拖曳行程卡片排序，或使用上下移動按鈕。所有修改會自動儲存在這個瀏覽器。</p>
+<div id="timeline" class="timeline"></div>
+<button id="add" class="button dashed" hidden>＋ 新增行程</button>
+</section>
+<aside class="side">
+<section class="panel map-panel"><div class="panel-title"><h2>行程地圖</h2><span class="pill">地點定位</span></div><div class="map-box"><iframe id="map" title="Google Maps 景點地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><div class="map-info"><strong id="mapTitle"></strong><p>點選時間軸的景點定位；若內嵌地圖無法載入，請使用下方 Google Maps 連結。</p><a id="mapLink" class="button primary full" target="_blank" rel="noopener">在 Google Maps 開啟</a><div id="mapStops" class="map-stops"></div><div id="routeLinks" class="route-links"></div></div></section>
+<section class="panel"><div class="panel-title"><h2>待確認事項</h2><span class="pill amber">行前討論</span></div><label class="field-label" for="bag">行李安排</label><select id="bag"><option value="pending">待確認：包包怎麼處理？</option><option value="carry">直接背著包包走</option><option value="hotel">先到飯店寄放行李</option></select><p id="bagHint" class="muted"></p><label class="field-label" for="hotel">飯店名稱／地址</label><input id="hotel" placeholder="尚未確認"><label class="field-label" for="notes">其他待討論事項</label><textarea id="notes" rows="3" placeholder="回程車次、餐廳、門票等"></textarea><label class="check"><input type="checkbox" id="optional"> 保留二鯤鯓炮臺備選行程</label></section>
+<section class="panel"><div class="panel-title"><h2>行程管理</h2></div><p class="muted">修改會保留在目前瀏覽器。分享連結會攜帶當下的行程副本，不會即時同步。</p><button class="button primary full" id="share">複製分享連結</button><div class="two"><button class="button" id="export">匯出 JSON</button><button class="button" id="import">匯入 JSON</button></div><input type="file" id="file" accept=".json,application/json" hidden><button class="button quiet full" id="reset">還原原始行程</button><p id="saveStatus" class="muted" role="status"></p></section>
+</aside></div>
+<footer><span>府城漫遊 · 2027</span><details><summary>景點資料與照片來源</summary><p>景點歷史概述參考 <a href="https://www.twtainan.net/zh-tw" target="_blank" rel="noopener">臺南市政府旅遊網</a>。圖片來源見下方。各景點開放時間、營業狀況、實際交通及飯店安排尚未確認，出發前請另行查證。</p><ul id="sources"></ul></details></footer>
+</main>
+<dialog id="editor"><form id="editForm"><div class="dialog-title"><h2 id="editorTitle">編輯行程</h2><button type="button" class="button" id="closeDialog" aria-label="關閉">×</button></div><label>時間（可留空）<input name="time" placeholder="例如 12:00 或 10:30–11:26"></label><label>行程名稱<input name="name" required maxlength="160"></label><label>類別<select name="kind"><option>古蹟</option><option>歷史</option><option>交通</option><option>美食</option><option>散步</option><option>休息</option><option>其他</option></select></label><label>景點介紹<textarea name="desc" rows="3"></textarea></label><label>Google Maps 搜尋名稱<input name="place" placeholder="留空則不定位"></label><label>其他導航地點（每行一個）<textarea name="places" rows="2"></textarea></label><label>行程備註<textarea name="note" rows="2"></textarea></label><label class="check"><input name="optional" type="checkbox"> 備選行程</label><div class="dialog-actions"><button type="button" class="button" id="cancel">取消</button><button class="button primary" type="submit">儲存</button></div></form></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="data.js"></script><script src="sources.js"></script><script src="app.js"></script>
+</body></html>
