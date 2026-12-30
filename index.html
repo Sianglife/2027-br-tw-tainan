@@ -8,16 +8,17 @@
 <section class="tabs" aria-label="切換行程日期"><button class="tab active" data-day="0"><span class="date">01.04 <small>MON</small></span><span>府城舊城散步</span></button><button class="tab" data-day="1"><span class="date">01.05 <small>TUE</small></span><span>安平港灣巡禮</span></button></section>
 <div class="workspace">
 <section class="main-column">
-<div id="dayNote" class="callout"></div>
+<div id="dayNote" class="callout" hidden></div>
 <div class="section-heading"><div><div class="eyebrow" id="dayLabel"></div><h2 id="dayTitle"></h2><p id="dayCount"></p></div></div>
 <div id="timeline" class="timeline"></div>
 </section>
 <aside class="side">
 <section class="panel map-panel"><div class="panel-title"><h2>行程地圖</h2><span class="pill">地點定位</span></div><div class="map-box"><iframe id="map" title="Google Maps 景點地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><div class="map-info"><strong id="mapTitle"></strong><p>點選時間軸的景點定位；若內嵌地圖無法載入，請使用下方 Google Maps 連結。</p><a id="mapLink" class="button primary full" target="_blank" rel="noopener">在 Google Maps 開啟</a><div id="mapStops" class="map-stops"></div><div id="routeLinks" class="route-links"></div></div></section>
-<section class="panel"><div class="panel-title"><h2>待確認事項</h2><span class="pill amber">行前討論</span></div><dl class="trip-details"><dt>行李安排</dt><dd id="bagStatus"></dd><dt>飯店名稱／地址</dt><dd id="hotelStatus"></dd><dt>其他待討論事項</dt><dd id="notesStatus"></dd><dt>備選行程</dt><dd id="optionalStatus"></dd></dl></section>
-<section class="panel"><div class="panel-title"><h2>分享行程</h2></div><button class="button primary full" id="share">複製分享連結</button><button class="button full" id="export">匯出 JSON</button></section>
+<section class="panel"><div class="panel-title"><h2>待確認事項</h2><span class="pill amber">行前討論</span></div><dl class="trip-details"><dt>備選行程</dt><dd id="optionalStatus"></dd></dl></section>
+<section class="panel train-budget"><div class="panel-title"><h2>火車票價預算</h2></div><p class="muted">圖片備選車次來回最高票價</p><strong id="maxTrainFare"></strong><p id="trainFareDetail"></p><p class="train-reminder">請記得儲值悠遊卡!</p></section>
+<section class="panel"><div class="panel-title"><h2>分享行程</h2></div><button class="button primary full" id="share">複製分享連結</button></section>
 </aside></div>
-<footer><span>府城漫遊 · 2027</span><details><summary>景點資料與照片來源</summary><p>景點歷史概述參考 <a href="https://www.twtainan.net/zh-tw" target="_blank" rel="noopener">臺南市政府旅遊網</a>。圖片來源見下方。各景點開放時間、營業狀況、實際交通及飯店安排尚未確認，出發前請另行查證。</p><ul id="sources"></ul></details></footer>
+<footer><span>府城漫遊 · 2027</span><details><summary>景點資料與照片來源</summary><p>景點歷史概述參考 <a href="https://www.twtainan.net/zh-tw" target="_blank" rel="noopener">臺南市政府旅遊網</a>。圖片來源見下方。各景點開放時間、營業狀況、實際交通及行李寄放安排尚未確認，出發前請另行查證。</p><ul id="sources"></ul></details></footer>
 </main>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="data.js"></script><script src="sources.js"></script><script src="i18n.js"></script><script src="app.js"></script>

@@ -14,6 +14,7 @@ function load(search) {
    });
    return nodes.get(selector);
   },
+  createElement(tag){return {tagName:tag.toUpperCase(),children:[],append(...children){this.children.push(...children)}}},
   querySelectorAll(){return []}
  };
  const context = vm.createContext({URLSearchParams, URL,document,location:{search},console});
@@ -56,3 +57,43 @@ assert.equal(portuguese.run('placeFor(trip.days[0][3])'),"臺南 赤崁樓");
 assert.doesNotMatch(source("index.html"),/<(?:input|select|textarea|dialog)\b|id="(?:add|editTop|editToggle|import|reset)"/);
 assert.doesNotMatch(source("app.js"),/localStorage|dragstart|canEdit|editForm/);
 console.log("Passed: language toggle, URL aliases and fallbacks, 23 bilingual events, canonical sharing and read-only itinerary.");
+
+assert.equal(portuguese.run("state.hotel"),"煙波飯店台南館");
+assert.equal(portuguese.run('mapUrlFor(state.days[0].find(e=>e.id==="hotel"))'),"https://maps.app.goo.gl/ym69YKj33KyAu7CP7");
+assert.equal(portuguese.run("state.trainAlternatives.train.options.length"),5);
+assert.equal(portuguese.run("state.trainAlternatives.return.options.length"),3);
+assert.equal(portuguese.run("state.trainAlternatives.train.options.filter(e=>e.marked).map(e=>e.number).join(',')"),"115,171,121");
+assert.equal(portuguese.run("maxRoundTripFare()"),548);
+assert.equal(portuguese.run('eventText(state.days[0].find(e=>e.id==="hotel"),"name")'),"Lakeshore Hotel Tainan (descanso)");
+assert.equal(portuguese.run('eventText(state.days[1].find(e=>e.id==="return"),"desc")'),"O trem de volta ainda não foi definido; veja abaixo as alternativas de Tainan para Dounan.");
+assert.equal(portuguese.run('state.days[0][0].time'),"10:30–11:26");
+assert.equal(portuguese.run('t("去程最高 NT$ {out}・回程最高 NT$ {back}",{out:274,back:274})'),"Ida: até NT$ 274 · Volta: até NT$ 274");
+console.log("Passed: hotel navigation, luggage, eight alternative trains, maximum round-trip fare and translations.");
+
+for(const [id,count] of [["train",5],["return",3]]){
+ for(const locale of ["","?lang=pt-BR"]){
+  const details=load(locale).run('trainOptions("'+id+'")');
+  assert.equal(details.tagName,"DETAILS");
+  assert.equal(details.open,false);
+  assert.equal(details.children[0].tagName,"SUMMARY");
+  assert.equal(details.children[0].children[1].textContent,count+(locale?" opções":" 班"));
+  assert.equal(details.children[2].children.length,count);
+ }
+}
+assert.doesNotMatch(source("app.js"),/10:30 搭乘 105 次自強號/);
+console.log("Passed: both train lists default collapsed and luggage callout omits train reminder.");
+
+assert.equal(load("").run('eventText(state.days[1][0],"name")'),"安平古堡（安北路）");
+assert.equal(portuguese.run('eventText(state.days[1][0],"name")'),"Forte de Anping (Rua Anbei)");
+assert.equal(portuguese.run('placeFor(state.days[1][0])'),"安平古堡 安北路 公車站");
+assert.equal(load("").run('eventText(state.days[1].find(e=>e.id==="oldstreet"),"note")'),"用餐現場決定");
+assert.equal(portuguese.run('eventText(state.days[1].find(e=>e.id==="oldstreet"),"note")'),"Decidiremos onde comer na hora.");
+
+assert.equal(portuguese.run('mapUrlFor(state.days[0].find(e=>e.id==="pump"))'),"https://maps.app.goo.gl/ktUbhZpqwgBbeF4d9");
+assert.equal(portuguese.run('state.days[0].find(e=>e.id==="pump").mapQuery'),"22.9965139,120.2036972");
+assert.equal(load("").run('eventText(state.days[0].find(e=>e.id==="chihkan"),"note")'),"");
+assert.equal(portuguese.run('eventText(state.days[0].find(e=>e.id==="chihkan"),"note")'),"");
+
+assert.doesNotMatch(source("index.html"),/bagStatus|hotelStatus|id="export"|每人全票試算/);
+assert.doesNotMatch(source("app.js"),/bagStatus|hotelStatus|#export|行李怎麼處理？是否方便攜帶？/);
+assert.match(source("app.js"),/callout.hidden=day===0/);
