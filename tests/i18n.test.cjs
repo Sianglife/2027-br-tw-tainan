@@ -121,3 +121,5 @@ assert.doesNotMatch(source("sources.js"),/"eternal"/);
 console.log("Passed: removed optional fortress and pending discussion panel in both languages.");
 
 assert.doesNotMatch(forecastHTML,/forecast-source|依提供的天氣預報截圖/);
+assert.doesNotMatch(source("app.js"),/車次及票價依提供的截圖整理/);
+assert.doesNotMatch(source("i18n.js"),/車次及票價依提供的截圖整理/);

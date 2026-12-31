@@ -74,7 +74,6 @@ const ptBR = {
  "{n} 分鐘":"{n} min",
  "備選車次較原訂行程晚抵達，若改搭須重新確認當日行程。":"As alternativas chegam mais tarde do que o trem original; se escolhermos uma delas, será necessário rever o roteiro do dia.",
  "返程請預留抵達車站的時間；實際搭乘車次待確認。":"Reserve tempo para chegar à estação. O trem de volta ainda será definido.",
- "車次及票價依提供的截圖整理，實際班次及票價請於出發前確認。":"Horários e tarifas conforme as capturas de tela fornecidas; confirme os dados antes da viagem.",
  "火車票價預算":"Orçamento de passagens de trem",
  "圖片備選車次來回最高票價":"Maior tarifa de ida e volta entre as opções das imagens",
  "人":"pessoa",

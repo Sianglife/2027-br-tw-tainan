@@ -33,7 +33,7 @@ function trainOptions(id){
   item.append(heading,schedule,node("span","train-duration",t("{n} 分鐘",{n:train.minutes})));
   list.append(item);
  }
- section.append(list,node("p","note",t(id==="train"?"備選車次較原訂行程晚抵達，若改搭須重新確認當日行程。":"返程請預留抵達車站的時間；實際搭乘車次待確認。")),node("p","note",t("車次及票價依提供的截圖整理，實際班次及票價請於出發前確認。")));
+ section.append(list,node("p","note",t(id==="train"?"備選車次較原訂行程晚抵達，若改搭須重新確認當日行程。":"返程請預留抵達車站的時間；實際搭乘車次待確認。")));
  return section;
 }
 function activeList(){return state.days[day]}
