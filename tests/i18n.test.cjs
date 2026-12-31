@@ -32,10 +32,10 @@ assert.equal(load("?lang=fr").run("lang"),"zh-TW");
 assert.equal(load("").run("lang"),"zh-TW");
 assert.equal(load("?lang=zh-TW").run("lang"),"zh-TW");
 
-assert.equal(portuguese.run("trip.days.flat().length"),22);
+assert.equal(portuguese.run("trip.days.flat().length"),26);
 assert.equal(portuguese.run("trip.days.flat().filter(e=>localizedFields.some(k=>e[k] && eventText(e,k)===e[k])).length"),0);
-assert.equal(portuguese.run('eventText(trip.days[0][3],"name")'),"Torre Chihkan (赤崁樓)");
-assert.equal(portuguese.run('eventText({...trip.days[0][3],name:"修改地點"},"name")'),"修改地點");
+assert.equal(portuguese.run('eventText(trip.days[0].find(e=>e.id==="chihkan"),"name")'),"Torre Chihkan (赤崁樓)");
+assert.equal(portuguese.run('eventText({...trip.days[0].find(e=>e.id==="chihkan"),name:"修改地點"},"name")'),"修改地點");
 
 
 assert.equal(portuguese.run('eventText({id:"new", name:"Novo passeio"},"name")'),"Novo passeio");
@@ -49,28 +49,28 @@ assert.equal(portuguese.run('languageToggle(lang).target'),"zh-TW");
 assert.equal(load("").run('languageToggle(lang).label'),"PT");
 assert.equal(load("").run('languageToggle(lang).target'),"pt-BR");
 assert.equal(portuguese.run('itineraryUrl("https://example.com/trip/?edit=true&lang=zh-TW#trip=old", "pt-BR").href'),"https://example.com/trip/?lang=pt-BR");
-assert.equal(portuguese.run('state.days.flat().length'),22);
+assert.equal(portuguese.run('state.days.flat().length'),26);
 assert.equal(load("?edit=true").run('state===trip'),true);
 assert.equal(portuguese.run('typeof openEditor'),"undefined");
 assert.equal(portuguese.run('typeof move'),"undefined");
-assert.equal(portuguese.run('placeFor(trip.days[0][3])'),"臺南 赤崁樓");
+assert.equal(portuguese.run('placeFor(trip.days[0].find(e=>e.id==="chihkan"))'),"臺南 赤崁樓");
 assert.doesNotMatch(source("index.html"),/<(?:input|select|textarea|dialog)\b|id="(?:add|editTop|editToggle|import|reset)"/);
 assert.doesNotMatch(source("app.js"),/localStorage|dragstart|canEdit|editForm/);
-console.log("Passed: language toggle, URL aliases and fallbacks, 22 bilingual events, canonical language URLs and read-only itinerary.");
+console.log("Passed: language toggle, URL aliases and fallbacks, 26 bilingual events, canonical language URLs and read-only itinerary.");
 
 assert.equal(portuguese.run("state.hotel"),"煙波飯店台南館");
 assert.equal(portuguese.run('mapUrlFor(state.days[0].find(e=>e.id==="hotel"))'),"https://maps.app.goo.gl/ym69YKj33KyAu7CP7");
 assert.equal(portuguese.run("state.trainAlternatives.train.options.length"),5);
-assert.equal(portuguese.run("state.trainAlternatives.return.options.length"),3);
+assert.equal(portuguese.run("state.trainAlternatives.return.options.length"),4);
 assert.equal(portuguese.run("state.trainAlternatives.train.options.filter(e=>e.marked).map(e=>e.number).join(',')"),"115,171,121");
 assert.equal(portuguese.run("maxRoundTripFare()"),548);
 assert.equal(portuguese.run('eventText(state.days[0].find(e=>e.id==="hotel"),"name")'),"Lakeshore Hotel Tainan (descanso)");
-assert.equal(portuguese.run('eventText(state.days[1].find(e=>e.id==="return"),"desc")'),"O trem de volta ainda não foi definido; veja abaixo as alternativas de Tainan para Dounan.");
+assert.equal(portuguese.run('eventText(state.days[1].find(e=>e.id==="return"),"desc")'),"Chegada à estação de Tainan e preparação para pegar o trem de volta a Dounan.");
 assert.equal(portuguese.run('state.days[0][0].time'),"10:30–11:26");
 assert.equal(portuguese.run('t("去程最高 NT$ {out}・回程最高 NT$ {back}",{out:274,back:274})'),"Ida: até NT$ 274 · Volta: até NT$ 274");
-console.log("Passed: hotel navigation, luggage, eight alternative trains, maximum round-trip fare and translations.");
+console.log("Passed: hotel navigation, luggage, nine alternative trains, maximum round-trip fare and translations.");
 
-for(const [id,count] of [["train",5],["return",3]]){
+for(const [id,count] of [["train",5],["return",4]]){
  for(const locale of ["","?lang=pt-BR"]){
   const details=load(locale).run('trainOptions("'+id+'")');
   assert.equal(details.tagName,"DETAILS");
@@ -89,8 +89,6 @@ assert.equal(portuguese.run('placeFor(state.days[1][0])'),"安平古堡 安北�
 assert.equal(load("").run('eventText(state.days[1].find(e=>e.id==="oldstreet"),"note")'),"用餐現場決定");
 assert.equal(portuguese.run('eventText(state.days[1].find(e=>e.id==="oldstreet"),"note")'),"Decidiremos onde comer na hora.");
 
-assert.equal(portuguese.run('mapUrlFor(state.days[0].find(e=>e.id==="pump"))'),"https://maps.app.goo.gl/ktUbhZpqwgBbeF4d9");
-assert.equal(portuguese.run('state.days[0].find(e=>e.id==="pump").mapQuery'),"22.9965139,120.2036972");
 assert.equal(load("").run('eventText(state.days[0].find(e=>e.id==="chihkan"),"note")'),"");
 assert.equal(portuguese.run('eventText(state.days[0].find(e=>e.id==="chihkan"),"note")'),"");
 
@@ -112,7 +110,7 @@ assert.equal((forecastHTML.match(/class="forecast-card"/g)||[]).length,4);
 console.log("Passed: four-day forecast, screenshot temperatures, clothing reminder and Portuguese localization.");
 
 
-assert.equal(portuguese.run("state.days.map(day=>day.length).join(',')"),"15,7");
+assert.equal(portuguese.run("state.days.map(day=>day.length).join(',')"),"16,10");
 assert.equal(portuguese.run('state.days.flat().some(e=>e.id==="eternal")'),false);
 assert.doesNotMatch(source("index.html"),/dayNote|optionalStatus|待確認事項|兩天一夜，與朋友慢慢走讀府城/);
 assert.doesNotMatch(source("app.js"),/dayNote|optionalStatus|eternal|二鯤鯓炮臺/);
@@ -123,3 +121,19 @@ console.log("Passed: removed optional fortress and pending discussion panel in b
 assert.doesNotMatch(forecastHTML,/forecast-source|依提供的天氣預報截圖/);
 assert.doesNotMatch(source("app.js"),/車次及票價依提供的截圖整理/);
 assert.doesNotMatch(source("i18n.js"),/車次及票價依提供的截圖整理/);
+
+
+assert.equal(portuguese.run("state.days[0].map(e=>e.time).join('|')"),"10:30–11:26|11:26|11:30|12:00|12:15|13:30|14:00|14:40|15:10|15:30|16:00|16:40|17:00||18:30|20:00");
+assert.equal(portuguese.run("state.days[1].map(e=>e.time).join('|')"),"10:00|10:40|11:00|11:30|13:00|14:00|14:30|15:10|15:30|16:00");
+assert.equal(portuguese.run('state.days[0].some(e=>e.id==="pump")'),false);
+assert.equal(portuguese.run('state.days[1].find(e=>e.id==="waterfront").name'),"安平遊憩碼頭");
+assert.equal(portuguese.run('state.days[1].at(-1).name'),"臺南車站");
+assert.equal(portuguese.run("state.trainAlternatives.return.options.map(e=>e.number+':'+e.departure+'–'+e.arrival+':'+e.fare).join('|')"),"1038:15:50–17:10:176|3218:15:55–17:38:176|142:16:47–17:47:274|3228:16:54–18:30:176");
+assert.equal(portuguese.run('state.trainAlternatives.return.options.find(e=>e.number==="142").studentDiscount'),true);
+assert.equal(portuguese.run("Object.values(state.trainAlternatives).flatMap(g=>g.options).every(e=>e.fare===trainFareByType[e.type])"),true);
+assert.equal(portuguese.run('routeSegmentsFor(state.days[0]).filter(s=>s.mode==="transit").length'),1);
+assert.equal(portuguese.run('routeSegmentsFor(state.days[1]).filter(s=>s.mode==="transit").length'),3);
+assert.equal(portuguese.run('routeSegmentsFor(state.days[1]).filter(s=>s.mode==="transit").map(s=>s.places.join("→")).join("|")'),"煙波飯店台南館→安平古堡 安北路 公車站|臺南 安平遊憩碼頭→煙波飯店台南館|煙波飯店台南館→臺南車站");
+assert.equal(portuguese.run('new URL(navigationUrlFor(state.days[0].find(e=>e.id==="bus_to_hotel"))).searchParams.get("travelmode")'),"transit");
+assert.notEqual(portuguese.run('t("放行李版本")'),"放行李版本");
+console.log("Passed: luggage schedule, exact return trains, fare-by-type, bilingual labels and separated bus routes.");

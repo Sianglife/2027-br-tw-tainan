@@ -12,6 +12,24 @@ const mapSearch=p=>"https://www.google.com/maps/search/?api=1&query="+encodeURIC
 const mapDirections=(a,b,via=[],mode="walking")=>"https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(a)+"&destination="+encodeURIComponent(b)+"&travelmode="+mode+(via.length?"&waypoints="+encodeURIComponent(via.join("|")):"");
 function placeFor(e){return e.id==="hotel"&&state.hotel?state.hotel:e.place}
 function mapUrlFor(e){return e.mapUrl||(e.id==="hotel"&&state.hotelMapUrl?state.hotelMapUrl:mapSearch(placeFor(e)))}
+function navigationUrlFor(e){return e.transitFrom?mapDirections(e.transitFrom,placeFor(e),[],"transit"):mapUrlFor(e)}
+function routeSegmentsFor(events){
+ const segments=[];let walk=[];
+ function flushWalk(){
+  for(let i=0;i<walk.length-1;i+=4){const places=walk.slice(i,i+5);if(places.length>1)segments.push({mode:"walking",places})}
+  walk=[];
+ }
+ for(const e of events){
+  const place=placeFor(e);
+  if(!place||e.id==="train")continue;
+  if(e.transitFrom){
+   flushWalk();
+   segments.push({mode:"transit",places:[e.transitFrom,place]});
+   walk=[place];
+  }else if(walk.at(-1)!==place)walk.push(place);
+ }
+ flushWalk();return segments;
+}
 function highestTrainFare(group){return Math.max(...group.options.map(train=>train.fare))}
 function maxRoundTripFare(){return Object.values(state.trainAlternatives).reduce((total,group)=>total+highestTrainFare(group),0)}
 function trainOptions(id){
@@ -26,7 +44,10 @@ function trainOptions(id){
  for(const train of group.options){
   const item=node("li","train-option");
   const heading=node("div","train-heading");
-  heading.append(node("strong",null,train.number+" "+t(train.type)),node("span","train-line",t(train.line)));
+  heading.append(node("strong",null,train.number+" "+t(train.type)));
+  if(train.line)heading.append(node("span","train-line",t(train.line)));
+  if(train.serviceRoute)heading.append(node("span","train-line",t(train.serviceRoute)));
+  if(train.studentDiscount)heading.append(node("span","pill amber",t("學生5折")));
   if(train.marked)heading.append(node("span","pill amber",t("圖片紅線標記")));
   const schedule=node("div","train-schedule");
   schedule.append(node("strong",null,train.departure+" → "+train.arrival),node("span",null,"NT$ "+train.fare));
@@ -53,10 +74,12 @@ function renderMap(){
  const stops=$("#mapStops");stops.replaceChildren();
  for(const e of list){let b=button((e.time?e.time+" ":"")+eventText(e,"name"),()=>mapSelect(e),"");b.dataset.id=e.id;stops.append(b)}
  const routes=$("#routeLinks");routes.replaceChildren();
- // Separate short route segments rather than exceed Google Maps waypoint limits.
- if(day===1&&list.length>1)routes.append(link(t("公車前往安平"),mapDirections(state.hotel||"臺南車站",placeFor(list[0]),[],"transit"),"button"));
- const walk=list.filter(e=>!["train","bus","return","pump"].includes(e.id));
- if(walk.length>1)for(let i=0;i<walk.length-1;i+=4){let part=walk.slice(i,i+5);if(part.length>1)routes.append(link(t("步行路線 {n}",{n:Math.floor(i/4)+1}),mapDirections(placeFor(part[0]),placeFor(part.at(-1)),part.slice(1,-1).map(placeFor)),"button"))}
+ // Keep public-transit legs separate from the walking routes.
+ const counts={walking:0,transit:0};
+ for(const {mode,places} of routeSegmentsFor(list)){
+  const label=t(mode==="transit"?"公車路線 {n}":"步行路線 {n}",{n:++counts[mode]});
+  routes.append(link(label,mapDirections(places[0],places.at(-1),places.slice(1,-1),mode),"button"));
+ }
  if(list.length){$("#map").hidden=false;$("#mapLink").hidden=false;mapSelect(list.find(e=>e.id===selected)||list[0])}
  else{$("#map").hidden=true;$("#mapLink").hidden=true;$("#mapTitle").textContent=t("尚無可定位的景點")}
 }
@@ -72,7 +95,7 @@ function render(){
  let b=node("div","event-body");let label=node("div","category",t(e.kind));
  b.append(label,node("h3",null,eventText(e,"name")));const desc=eventText(e,"desc"),note=eventText(e,"note");if(desc)b.append(node("p",null,desc));if(note)b.append(node("p","note",note));
  let actions=node("div","event-actions");
- if(placeFor(e)){actions.append(button(t("地圖定位"),()=>mapSelect(e,true)),link(t("導航"),mapUrlFor(e)));for(const p of e.places||[])if(p&&p!==placeFor(e))actions.append(link(t(p.replace(/^臺南 /,"")),mapSearch(p)))}
+ if(placeFor(e)){actions.append(button(t("地圖定位"),()=>mapSelect(e,true)),link(t("導航"),navigationUrlFor(e)));for(const p of e.places||[])if(p&&p!==placeFor(e))actions.append(link(t(p.replace(/^臺南 /,"")),mapSearch(p)))}
  if(actions.childElementCount)b.append(actions);const alternatives=trainOptions(e.id);if(alternatives)b.append(alternatives);card.append(b);
  if(e.photo&&photoNames.has(e.photo)){const im=node("img","event-image");im.src=photoPath(e.photo);im.alt=t("{name}景點照片",{name:eventText(e,"name")});im.loading="lazy";card.append(im)}
  row.append(card);timeline.append(row);
