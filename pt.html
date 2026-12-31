@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f0e5"><meta name="description" content="Roteiro interativo de dois dias e uma noite em Tainan, 04–05/01/2027"><title>Tainan · Passeio pela cidade histórica</title>
+<meta property="og:type" content="website"><meta property="og:title" content="Tainan · Passeio pela cidade histórica"><meta property="og:description" content="Roteiro interativo de dois dias e uma noite em Tainan, 04–05/01/2027"><meta property="og:locale" content="pt_BR"><meta property="og:locale:alternate" content="zh_TW">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Tainan · Passeio pela cidade histórica"><meta name="twitter:description" content="Roteiro interativo de dois dias e uma noite em Tainan, 04–05/01/2027">
+<link rel="alternate" hreflang="zh-TW" href="index.html"><link rel="alternate" hreflang="pt-BR" href="pt.html"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><a class="brand" href="#"><span class="seal">府</span><span>Passeio por Tainan <small>TAINAN WALK</small></span></a><nav><a id="language" class="button" href="index.html?lang=zh-TW" lang="zh-Hant-TW" aria-label="切換為繁體中文">中</a></nav></header>
+<main>
+<section class="hero"><div class="hero-content"><div class="eyebrow">4 de janeiro (segunda) — 5 de janeiro (terça), 2027</div><h1>Tainan · Passeio pela cidade histórica</h1><p>Das ruas históricas da Torre Chihkan à paisagem portuária de Anping.</p><div class="hero-meta"><span>Roteiro de 2 dias</span><span>Centro histórico · Anping</span><span>Roteiro com parada para deixar a bagagem</span></div></div><div class="hero-photo"><img src="images/chihkan.png" alt="Vista externa da Torre Chihkan"><span>Torre Chihkan · Patrimônio histórico</span></div></section>
+<section class="panel forecast" aria-labelledby="forecast-title">
+<div class="panel-title"><h2 id="forecast-title">Previsão do tempo</h2><span class="forecast-date">02/01–05/01</span></div>
+<div class="forecast-groups">
+<section class="forecast-group"><h3>Dois dias anteriores em Yunlin</h3><div class="forecast-grid">
+<article class="forecast-card"><h4>02/01 (sáb.)</h4><div class="forecast-period"><span class="weather-icon" aria-hidden="true">⛅</span><div><small>Dia · nuvens e aberturas de sol</small><strong>13–19°C</strong></div></div><div class="forecast-period"><span class="weather-icon" aria-hidden="true">🌙</span><div><small>Noite · céu claro a parcialmente nublado</small><strong>11–15°C</strong></div></div></article>
+<article class="forecast-card"><h4>03/01 (dom.)</h4><div class="forecast-period"><span class="weather-icon" aria-hidden="true">🌤️</span><div><small>Dia · sol entre nuvens</small><strong>11–19°C</strong></div></div><div class="forecast-period"><span class="weather-icon" aria-hidden="true">🌙</span><div><small>Noite · céu claro a parcialmente nublado</small><strong>12–16°C</strong></div></div></article>
+</div></section>
+<section class="forecast-group travel-forecast"><h3>Durante a viagem</h3><div class="forecast-grid">
+<article class="forecast-card"><h4>04/01 (seg.)</h4><div class="forecast-period"><span class="weather-icon" aria-hidden="true">🌤️</span><div><small>Dia · sol entre nuvens</small><strong>12–22°C</strong></div></div><div class="forecast-period"><span class="weather-icon" aria-hidden="true">🌙</span><div><small>Noite · parcialmente nublado</small><strong>15–18°C</strong></div></div></article>
+<article class="forecast-card"><h4>05/01 (ter.)</h4><div class="forecast-period"><span class="weather-icon" aria-hidden="true">🌧️</span><div><small>Dia · chuva</small><strong>18°C</strong></div></div><div class="forecast-period"><span class="weather-icon" aria-hidden="true">🌧️</span><div><small>Noite · chuva</small><strong>16°C</strong></div></div></article>
+</div></section>
+</div>
+<div class="forecast-reminder"><span aria-hidden="true">🧥</span><div><strong>Leve roupas adequadas para temperaturas de 13 a 25°C.</strong><p>Vista-se em camadas e leve um casaco e proteção contra a chuva; as manhãs e noites do fim de semana serão mais frias.</p></div></div>
+</section>
+<section class="tabs" aria-label="Selecionar dia do roteiro"><button class="tab active" data-day="0"><span class="date">01.04 <small>SEG</small></span><span>Passeio pelo centro histórico</span></button><button class="tab" data-day="1"><span class="date">01.05 <small>TER</small></span><span>Passeio pelo porto de Anping</span></button></section>
+<div class="workspace">
+<section class="main-column">
+<div class="section-heading"><div><div class="eyebrow" id="dayLabel"></div><h2 id="dayTitle"></h2><p id="dayCount"></p></div></div>
+<div id="timeline" class="timeline"></div>
+</section>
+<aside class="side">
+<section class="panel map-panel"><div class="panel-title"><h2>Mapa do roteiro</h2><span class="pill">Localização</span></div><div class="map-box"><iframe id="map" title="Mapa dos pontos turísticos no Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><div class="map-info"><strong id="mapTitle"></strong><p>Selecione um ponto do roteiro para localizá-lo. Se o mapa não carregar, use o link do Google Maps abaixo.</p><a id="mapLink" class="button primary full" target="_blank" rel="noopener">Abrir no Google Maps</a><div id="mapStops" class="map-stops"></div><div id="routeLinks" class="route-links"></div></div></section>
+<section class="panel train-budget"><div class="panel-title"><h2>Orçamento de passagens de trem</h2></div><p class="muted">Maior tarifa de ida e volta entre as opções das imagens</p><strong id="maxTrainFare"></strong><p id="trainFareDetail"></p><p class="train-reminder">Não se esqueça de recarregar o EasyCard!</p></section>
+</aside></div>
+<footer><span>Passeio por Tainan · 2027</span><details><summary>Fontes das informações e das fotos</summary><p>Informações históricas baseadas no <a href="https://www.twtainan.net/zh-tw" target="_blank" rel="noopener">site oficial de turismo de Tainan</a>. As fontes das fotos estão abaixo. Horários de funcionamento, transporte e guarda da bagagem ainda não foram confirmados; confira antes da viagem.</p><ul id="sources"></ul></details></footer>
+</main>
+<script src="data.js"></script><script src="sources.js"></script><script src="i18n.js"></script><script src="app.js"></script>
+</body></html>
+

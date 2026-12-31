@@ -4,7 +4,7 @@ const vm = require("node:vm");
 const path = require("node:path");
 const source = name => fs.readFileSync(path.join(__dirname,"..",name),"utf8");
 
-function load(search) {
+function load(search,pathname="/trip/index.html") {
  const callbacks = new Map();
  const nodes = new Map();
  const document = {
@@ -17,7 +17,7 @@ function load(search) {
   createElement(tag){return {tagName:tag.toUpperCase(),children:[],append(...children){this.children.push(...children)}}},
   querySelectorAll(){return []}
  };
- const context = vm.createContext({URLSearchParams, URL,document,location:{search},console});
+ const context = vm.createContext({URLSearchParams, URL,document,location:{search,pathname,href:"https://example.com"+pathname+search,replace(url){this.replaced=url}},console});
  vm.runInContext(source("data.js"),context);
  vm.runInContext(source("i18n.js"),context);
  // Avoid startup's DOM rendering; use the real language and itinerary helpers.
@@ -48,7 +48,7 @@ assert.equal(portuguese.run('languageToggle(lang).label'),"中");
 assert.equal(portuguese.run('languageToggle(lang).target'),"zh-TW");
 assert.equal(load("").run('languageToggle(lang).label'),"PT");
 assert.equal(load("").run('languageToggle(lang).target'),"pt-BR");
-assert.equal(portuguese.run('itineraryUrl("https://example.com/trip/?edit=true&lang=zh-TW#trip=old", "pt-BR").href'),"https://example.com/trip/?lang=pt-BR");
+assert.equal(portuguese.run('itineraryUrl("https://example.com/trip/?edit=true&lang=zh-TW#trip=old", "pt-BR").href'),"https://example.com/trip/pt.html?lang=pt-BR");
 assert.equal(portuguese.run('state.days.flat().length'),26);
 assert.equal(load("?edit=true").run('state===trip'),true);
 assert.equal(portuguese.run('typeof openEditor'),"undefined");
@@ -137,3 +137,28 @@ assert.equal(portuguese.run('routeSegmentsFor(state.days[1]).filter(s=>s.mode===
 assert.equal(portuguese.run('new URL(navigationUrlFor(state.days[0].find(e=>e.id==="bus_to_hotel"))).searchParams.get("travelmode")'),"transit");
 assert.notEqual(portuguese.run('t("放行李版本")'),"放行李版本");
 console.log("Passed: luggage schedule, exact return trains, fare-by-type, bilingual labels and separated bus routes.");
+
+
+const ptMarkup=source("pt.html");
+const zhMarkup=source("index.html");
+assert.equal(ptMarkup,require("../scripts/generate-pt.cjs").portugueseHTML());
+assert.match(ptMarkup,/<html lang="pt-BR">/);
+assert.match(ptMarkup,/<title>Tainan · Passeio pela cidade histórica<\/title>/);
+assert.match(ptMarkup,/<meta property="og:title" content="Tainan · Passeio pela cidade histórica">/);
+assert.match(ptMarkup,/<meta property="og:description" content="Roteiro interativo de dois dias e uma noite em Tainan, 04–05\/01\/2027">/);
+assert.match(ptMarkup,/<meta property="og:locale" content="pt_BR">/);
+assert.match(ptMarkup,/<meta name="twitter:title" content="Tainan · Passeio pela cidade histórica">/);
+assert.match(zhMarkup,/<meta property="og:title" content="臺南・府城漫遊">/);
+assert.match(zhMarkup,/<meta property="og:locale" content="zh_TW">/);
+assert.match(ptMarkup,/href="index.html\?lang=zh-TW"/);
+assert.match(zhMarkup,/href="pt.html\?lang=pt-BR"/);
+assert.equal(load("","/trip/pt.html").run("lang"),"pt-BR");
+assert.equal(load("?lang=zh-TW","/trip/pt.html").run("lang"),"zh-TW");
+assert.equal(portuguese.run('itineraryUrl("https://example.com/trip/pt.html?foo=bar&lang=pt-BR","zh-TW").href'),"https://example.com/trip/index.html?foo=bar&lang=zh-TW");
+const legacy=load("?lang=pt&foo=bar","/trip/");
+legacy.run("start()");
+assert.equal(legacy.run("location.replaced"),"https://example.com/trip/pt.html?lang=pt-BR&foo=bar");
+const legacyChinese=load("?lang=zh-TW","/trip/pt.html");
+legacyChinese.run("start()");
+assert.equal(legacyChinese.run("location.replaced"),"https://example.com/trip/index.html?lang=zh-TW");
+console.log("Passed: static Portuguese SNS title, Open Graph/Twitter metadata, localized URL navigation and legacy redirects.");
