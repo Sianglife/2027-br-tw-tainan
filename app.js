@@ -106,6 +106,8 @@ function render(){
 }
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{day=Number(b.dataset.day);selected="";render()});
 function start(){
+ // Legacy language queries redirect to the matching static page for shareable URLs.
+ if(pageLanguage(location.pathname)!==lang){location.replace(itineraryUrl(location.href,lang).href);return}
  localizeStatic();
  for(const [key,title,url] of photoSources){const li=node("li");li.append(link(title,url,""));$("#sources").append(li)}
  render();

@@ -3,15 +3,23 @@
 // Keep the canonical Chinese trip data and navigation queries unchanged.
 // Only the presentation language is selected from the URL.
 const languages = ["zh-TW", "pt-BR"];
-function resolveLanguage(value) {
- const normalized = (value || "").toLowerCase();
- return ["pt", "pt-br", "pt_br"].includes(normalized) ? "pt-BR" : "zh-TW";
+function pageLanguage(pathname = "") {
+ return pathname.endsWith("/pt.html") ? "pt-BR" : "zh-TW";
 }
-const lang = resolveLanguage(new URLSearchParams(location.search).get("lang"));
+function resolveLanguage(value, fallback = "zh-TW") {
+ const normalized = (value || "").toLowerCase();
+ if (["pt", "pt-br", "pt_br"].includes(normalized)) return "pt-BR";
+ if (["zh", "zh-tw", "zh_tw", "zh-hant-tw"].includes(normalized)) return "zh-TW";
+ return fallback;
+}
+const lang = resolveLanguage(new URLSearchParams(location.search).get("lang"),pageLanguage(location.pathname));
 const isPortuguese = lang === "pt-BR";
 function itineraryUrl(href, language) {
- const url = new URL(href);
- url.searchParams.set("lang", resolveLanguage(language));
+ const current = new URL(href);
+ const targetLanguage = resolveLanguage(language);
+ const url = new URL(targetLanguage === "pt-BR" ? "pt.html" : "index.html", current);
+ url.search = current.search;
+ url.searchParams.set("lang", targetLanguage);
  url.searchParams.delete("edit");
  url.hash = "";
  return url;
@@ -208,5 +216,5 @@ function localizeStatic() {
  toggle.setAttribute("aria-label", next.title);
  toggle.setAttribute("title", next.title);
  toggle.setAttribute("lang", next.locale);
- toggle.addEventListener("click", () => location.assign(itineraryUrl(location.href,next.target).href));
+ toggle.href = itineraryUrl(location.href,next.target).href;
 }
