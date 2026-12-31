@@ -101,3 +101,13 @@ assert.match(source("app.js"),/callout.hidden=day===0/);
 assert.doesNotMatch(source("index.html"),/id="share(?:Top)?"|id="toast"|分享行程|複製分享連結/);
 assert.doesNotMatch(source("app.js"),/navigator\.clipboard|function share\(|#share|#toast/);
 console.log("Passed: all sharing buttons and their handlers removed; language URL selection preserved.");
+
+
+const forecastHTML=source("index.html").split('aria-labelledby="forecast-title"')[1].split('<section class="tabs"')[0];
+for(const temp of ["13–19°C","11–15°C","11–19°C","12–16°C","12–22°C","15–18°C","18°C","16°C","13–25°C"])assert.ok(forecastHTML.includes(temp),temp);
+for(const label of ["天氣預報","01/02–01/05","出發前週末","旅行期間","01/02（六）","01/03（日）","01/04（一）","01/05（二）","白天・多雲時晴","白天・晴時多雲","晚上・晴到多雲","晚上・多雲時晴","白天・有雨","晚上・有雨","請準備適合 13–25°C 的衣物。","建議洋蔥式穿搭，攜帶外套與雨具；週末早晚較冷。","依提供的天氣預報截圖整理，01/05 為圖表顯示溫度，非全日溫度範圍。出發前請確認最新預報。"]){
+ assert.ok(forecastHTML.includes(label),label);
+ assert.notEqual(portuguese.run("t("+JSON.stringify(label)+")"),label);
+}
+assert.equal((forecastHTML.match(/class="forecast-card"/g)||[]).length,4);
+console.log("Passed: four-day forecast, screenshot temperatures, clothing reminder and Portuguese localization.");

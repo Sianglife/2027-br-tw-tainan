@@ -22,6 +22,23 @@ function languageToggle(language) {
   : {label:"PT", target:"pt-BR", title:"Mudar para português (Brasil)", locale:"pt-BR"};
 }
 const ptBR = {
+ "天氣預報":"Previsão do tempo",
+ "01/02–01/05":"02/01–05/01",
+ "出發前週末":"Fim de semana antes da viagem",
+ "旅行期間":"Durante a viagem",
+ "01/02（六）":"02/01 (sáb.)",
+ "01/03（日）":"03/01 (dom.)",
+ "01/04（一）":"04/01 (seg.)",
+ "01/05（二）":"05/01 (ter.)",
+ "白天・多雲時晴":"Dia · nuvens e aberturas de sol",
+ "白天・晴時多雲":"Dia · sol entre nuvens",
+ "晚上・晴到多雲":"Noite · céu claro a parcialmente nublado",
+ "晚上・多雲時晴":"Noite · parcialmente nublado",
+ "白天・有雨":"Dia · chuva",
+ "晚上・有雨":"Noite · chuva",
+ "請準備適合 13–25°C 的衣物。":"Leve roupas adequadas para temperaturas de 13 a 25°C.",
+ "建議洋蔥式穿搭，攜帶外套與雨具；週末早晚較冷。":"Vista-se em camadas e leve um casaco e proteção contra a chuva; as manhãs e noites do fim de semana serão mais frias.",
+ "依提供的天氣預報截圖整理，01/05 為圖表顯示溫度，非全日溫度範圍。出發前請確認最新預報。":"Previsão baseada nas capturas de tela fornecidas. Em 05/01, são mostradas as temperaturas do gráfico, não a faixa térmica de todo o dia. Confira a previsão atualizada antes da viagem.",
  "臺南・府城漫遊":"Tainan · Passeio pela cidade histórica",
  "2027.01.04–01.05 臺南兩天一夜的互動旅行行程":"Roteiro interativo de dois dias e uma noite em Tainan, 04–05/01/2027",
  "府城漫遊":"Passeio por Tainan",
