@@ -1,5 +1,5 @@
 const trip = {
- version:1, bag:"pending", hotel:"煙波飯店台南館", hotelMapUrl:"https://maps.app.goo.gl/ym69YKj33KyAu7CP7", notes:"", optional:true,
+ version:1, bag:"pending", hotel:"煙波飯店台南館", hotelMapUrl:"https://maps.app.goo.gl/ym69YKj33KyAu7CP7", notes:"",
  trainAlternatives:{
   train:{date:"2027-01-04",route:"斗南 → 臺南",options:[
    {number:"115",type:"自強號",line:"山線",departure:"12:26",arrival:"13:25",minutes:59,fare:274,marked:true},
@@ -37,6 +37,5 @@ const trip = {
  {id:"oldstreet",time:"11:30",name:"安平老街／牛肉湯／午餐",kind:"美食",desc:"穿梭安平老街的小巷與商店，依現場情況選擇牛肉湯或其他午餐。",place:"臺南 安平老街",photo:"oldstreet",note:"用餐現場決定"},
  {id:"anpingtemple",time:"13:00",name:"安平開臺天后宮",kind:"古蹟",desc:"安平重要的媽祖信仰中心，反映港口聚落與海洋文化的歷史。",place:"臺南 安平開臺天后宮",photo:"anpingtemple",note:""},
  {id:"waterfront",time:"14:00",name:"港濱歷史公園／安億公園",kind:"散步",desc:"沿港灣綠地與步道漫遊，在水岸景色中放慢腳步。",place:"臺南 港濱歷史公園",places:["臺南 港濱歷史公園","臺南 安億公園"],note:""},
- {id:"eternal",time:"14:30",name:"二鯤鯓炮臺",kind:"古蹟",desc:"又稱億載金城，清代為加強海防所建的西式砲臺，具有護城河及厚實城垣。",place:"臺南 億載金城",photo:"eternal",optional:true,note:"如果不會太晚，再前往參觀。"},
  {id:"return",time:"",name:"返程",kind:"交通",desc:"返程車次尚未決定；下方為臺南往斗南的備選車次。",place:"",note:""}
  ]]};
