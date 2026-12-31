@@ -9,7 +9,6 @@ Google Maps 需要網路連線。所有營業、交通資訊及未定時間須�
 - 頁首單一按鈕：中文頁面顯示 PT，葡語頁面顯示 中。
 - 兩種語言共用 `data.js` 的固定行程；內建景點提供雙語介紹，Google Maps 保留原始地名以利搜尋。
 - 網站僅供瀏覽，已移除所有行程編輯功能；舊的 `edit=true`、瀏覽器儲存及分享資料不再影響公開行程。
-- 分享連結保留語言。
 - O roteiro é somente para leitura. O botão 中 muda para chinês tradicional e o botão PT muda para português do Brasil.
 
 ## 測試

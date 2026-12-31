@@ -32,7 +32,7 @@ assert.equal(load("?lang=fr").run("lang"),"zh-TW");
 assert.equal(load("").run("lang"),"zh-TW");
 assert.equal(load("?lang=zh-TW").run("lang"),"zh-TW");
 
-assert.equal(portuguese.run("trip.days.flat().length"),23);
+assert.equal(portuguese.run("trip.days.flat().length"),22);
 assert.equal(portuguese.run("trip.days.flat().filter(e=>localizedFields.some(k=>e[k] && eventText(e,k)===e[k])).length"),0);
 assert.equal(portuguese.run('eventText(trip.days[0][3],"name")'),"Torre Chihkan (赤崁樓)");
 assert.equal(portuguese.run('eventText({...trip.days[0][3],name:"修改地點"},"name")'),"修改地點");
@@ -49,14 +49,14 @@ assert.equal(portuguese.run('languageToggle(lang).target'),"zh-TW");
 assert.equal(load("").run('languageToggle(lang).label'),"PT");
 assert.equal(load("").run('languageToggle(lang).target'),"pt-BR");
 assert.equal(portuguese.run('itineraryUrl("https://example.com/trip/?edit=true&lang=zh-TW#trip=old", "pt-BR").href'),"https://example.com/trip/?lang=pt-BR");
-assert.equal(portuguese.run('state.days.flat().length'),23);
+assert.equal(portuguese.run('state.days.flat().length'),22);
 assert.equal(load("?edit=true").run('state===trip'),true);
 assert.equal(portuguese.run('typeof openEditor'),"undefined");
 assert.equal(portuguese.run('typeof move'),"undefined");
 assert.equal(portuguese.run('placeFor(trip.days[0][3])'),"臺南 赤崁樓");
 assert.doesNotMatch(source("index.html"),/<(?:input|select|textarea|dialog)\b|id="(?:add|editTop|editToggle|import|reset)"/);
 assert.doesNotMatch(source("app.js"),/localStorage|dragstart|canEdit|editForm/);
-console.log("Passed: language toggle, URL aliases and fallbacks, 23 bilingual events, canonical sharing and read-only itinerary.");
+console.log("Passed: language toggle, URL aliases and fallbacks, 22 bilingual events, canonical language URLs and read-only itinerary.");
 
 assert.equal(portuguese.run("state.hotel"),"煙波飯店台南館");
 assert.equal(portuguese.run('mapUrlFor(state.days[0].find(e=>e.id==="hotel"))'),"https://maps.app.goo.gl/ym69YKj33KyAu7CP7");
@@ -81,7 +81,7 @@ for(const [id,count] of [["train",5],["return",3]]){
  }
 }
 assert.doesNotMatch(source("app.js"),/10:30 搭乘 105 次自強號/);
-console.log("Passed: both train lists default collapsed and luggage callout omits train reminder.");
+console.log("Passed: both train lists default collapsed.");
 
 assert.equal(load("").run('eventText(state.days[1][0],"name")'),"安平古堡（安北路）");
 assert.equal(portuguese.run('eventText(state.days[1][0],"name")'),"Forte de Anping (Rua Anbei)");
@@ -96,4 +96,30 @@ assert.equal(portuguese.run('eventText(state.days[0].find(e=>e.id==="chihkan"),"
 
 assert.doesNotMatch(source("index.html"),/bagStatus|hotelStatus|id="export"|每人全票試算/);
 assert.doesNotMatch(source("app.js"),/bagStatus|hotelStatus|#export|行李怎麼處理？是否方便攜帶？/);
-assert.match(source("app.js"),/callout.hidden=day===0/);
+
+assert.doesNotMatch(source("index.html"),/id="share(?:Top)?"|id="toast"|分享行程|複製分享連結/);
+assert.doesNotMatch(source("app.js"),/navigator\.clipboard|function share\(|#share|#toast/);
+console.log("Passed: all sharing buttons and their handlers removed; language URL selection preserved.");
+
+
+const forecastHTML=source("index.html").split('aria-labelledby="forecast-title"')[1].split('<section class="tabs"')[0];
+for(const temp of ["13–19°C","11–15°C","11–19°C","12–16°C","12–22°C","15–18°C","18°C","16°C","13–25°C"])assert.ok(forecastHTML.includes(temp),temp);
+for(const label of ["天氣預報","01/02–01/05","前兩天雲林行程","旅行期間","01/02（六）","01/03（日）","01/04（一）","01/05（二）","白天・多雲時晴","白天・晴時多雲","晚上・晴到多雲","晚上・多雲時晴","白天・有雨","晚上・有雨","請準備適合 13–25°C 的衣物。","建議洋蔥式穿搭，攜帶外套與雨具；週末早晚較冷。"]){
+ assert.ok(forecastHTML.includes(label),label);
+ assert.notEqual(portuguese.run("t("+JSON.stringify(label)+")"),label);
+}
+assert.equal((forecastHTML.match(/class="forecast-card"/g)||[]).length,4);
+console.log("Passed: four-day forecast, screenshot temperatures, clothing reminder and Portuguese localization.");
+
+
+assert.equal(portuguese.run("state.days.map(day=>day.length).join(',')"),"15,7");
+assert.equal(portuguese.run('state.days.flat().some(e=>e.id==="eternal")'),false);
+assert.doesNotMatch(source("index.html"),/dayNote|optionalStatus|待確認事項|兩天一夜，與朋友慢慢走讀府城/);
+assert.doesNotMatch(source("app.js"),/dayNote|optionalStatus|eternal|二鯤鯓炮臺/);
+assert.doesNotMatch(source("i18n.js"),/二鯤鯓炮臺|兩天一夜，與朋友慢慢走讀府城|Forte Eterno/);
+assert.doesNotMatch(source("sources.js"),/"eternal"/);
+console.log("Passed: removed optional fortress and pending discussion panel in both languages.");
+
+assert.doesNotMatch(forecastHTML,/forecast-source|依提供的天氣預報截圖/);
+assert.doesNotMatch(source("app.js"),/車次及票價依提供的截圖整理/);
+assert.doesNotMatch(source("i18n.js"),/車次及票價依提供的截圖整理/);

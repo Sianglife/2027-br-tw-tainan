@@ -1,11 +1,10 @@
 "use strict";
 const $=s=>document.querySelector(s);
-const photoNames=new Set(["chihkan","temple","hayashi","confucius","shennong","oldstreet","deji","anping","anpingtemple","eternal"]);
+const photoNames=new Set(["chihkan","temple","hayashi","confucius","shennong","oldstreet","deji","anping","anpingtemple"]);
 const photoPath=name=>"images/"+name+(["anping","deji"].includes(name)?".jpg":".png");
 // Only the published itinerary is used; no browser storage or URL payload can replace it.
 const state=trip;
 let day=0, selected="";
-function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.hidden=true,3200)}
 function node(tag,cls,txt){let n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n}
 function button(label,fn,cls="button"){let b=node("button",cls,label);b.type="button";b.addEventListener("click",fn);return b}
 function link(label,href,cls="button"){let a=node("a",cls,label);a.href=href;a.target="_blank";a.rel="noopener";return a}
@@ -34,10 +33,10 @@ function trainOptions(id){
   item.append(heading,schedule,node("span","train-duration",t("{n} 分鐘",{n:train.minutes})));
   list.append(item);
  }
- section.append(list,node("p","note",t(id==="train"?"備選車次較原訂行程晚抵達，若改搭須重新確認當日行程。":"返程請預留抵達車站的時間；實際搭乘車次待確認。")),node("p","note",t("車次及票價依提供的截圖整理，實際班次及票價請於出發前確認。")));
+ section.append(list,node("p","note",t(id==="train"?"備選車次較原訂行程晚抵達，若改搭須重新確認當日行程。":"返程請預留抵達車站的時間；實際搭乘車次待確認。")));
  return section;
 }
-function activeList(){return state.days[day].filter(e=>!e.optional||state.optional)}
+function activeList(){return state.days[day]}
 function mapSelect(e,scroll=false){
  if(!placeFor(e))return;
  selected=e.id;let p=placeFor(e);
@@ -65,15 +64,12 @@ function render(){
  document.querySelectorAll(".tab").forEach(b=>{const is=Number(b.dataset.day)===day;b.classList.toggle("active",is);b.setAttribute("aria-pressed",String(is))});
  $("#dayLabel").textContent=day===0?t("1 月 4 日 · 星期一"):t("1 月 5 日 · 星期二");
  $("#dayTitle").textContent=day===0?t("府城舊城散步"):t("安平港灣巡禮");
- $("#dayCount").textContent=t("{n} 個行程節點",{n:activeList().length})+(state.optional?"":t("（備選已略過）"));
- const callout=$("#dayNote");callout.replaceChildren();callout.hidden=day===0;
- if(day===1){const icon=node("span",null,"◉");icon.setAttribute("aria-hidden","true");const body=node("div");body.append(node("strong",null,t("安平的彈性行程")),node("p",null,t("14:30 二鯤鯓炮臺視時間決定。")));callout.append(icon,body);}
+ $("#dayCount").textContent=t("{n} 個行程節點",{n:activeList().length});
  const timeline=$("#timeline");timeline.replaceChildren();
  activeList().forEach(e=>{
  let row=node("article","event");let time=node("div","clock"+(!e.time?" unknown":""),e.time||t("時間未定"));row.append(time,node("span","dot"));
- let card=node("div","event-card"+(e.optional&&!state.optional?" skipped":""));card.dataset.id=e.id;
+ let card=node("div","event-card");card.dataset.id=e.id;
  let b=node("div","event-body");let label=node("div","category",t(e.kind));
- if(e.optional)label.append("　",node("span","pill amber",state.optional?t("備選"):t("已略過")));
  b.append(label,node("h3",null,eventText(e,"name")));const desc=eventText(e,"desc"),note=eventText(e,"note");if(desc)b.append(node("p",null,desc));if(note)b.append(node("p","note",note));
  let actions=node("div","event-actions");
  if(placeFor(e)){actions.append(button(t("地圖定位"),()=>mapSelect(e,true)),link(t("導航"),mapUrlFor(e)));for(const p of e.places||[])if(p&&p!==placeFor(e))actions.append(link(t(p.replace(/^臺南 /,"")),mapSearch(p)))}
@@ -83,18 +79,9 @@ function render(){
  });
  $("#maxTrainFare").textContent="NT$ "+maxRoundTripFare()+" / "+t("人");
  $("#trainFareDetail").textContent=t("去程最高 NT$ {out}・回程最高 NT$ {back}",{out:highestTrainFare(state.trainAlternatives.train),back:highestTrainFare(state.trainAlternatives.return)});
- $("#optionalStatus").textContent=t(state.optional?"保留二鯤鯓炮臺備選行程":"（備選已略過）");
  renderMap();
 }
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{day=Number(b.dataset.day);selected="";render()});
-async function share(){
- const url=itineraryUrl(location.href,lang);
- try{
-  if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(url.href);toast(t("分享連結已複製"));return}catch{}}
-  prompt(t("複製分享連結"),url.href);
- }catch(err){toast(t("無法建立分享連結"))}
-}
-$("#share").onclick=$("#shareTop").onclick=share;
 function start(){
  localizeStatic();
  for(const [key,title,url] of photoSources){const li=node("li");li.append(link(title,url,""));$("#sources").append(li)}
