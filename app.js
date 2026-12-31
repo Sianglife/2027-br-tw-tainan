@@ -5,7 +5,6 @@ const photoPath=name=>"images/"+name+(["anping","deji"].includes(name)?".jpg":".
 // Only the published itinerary is used; no browser storage or URL payload can replace it.
 const state=trip;
 let day=0, selected="";
-function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.hidden=true,3200)}
 function node(tag,cls,txt){let n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n}
 function button(label,fn,cls="button"){let b=node("button",cls,label);b.type="button";b.addEventListener("click",fn);return b}
 function link(label,href,cls="button"){let a=node("a",cls,label);a.href=href;a.target="_blank";a.rel="noopener";return a}
@@ -87,14 +86,6 @@ function render(){
  renderMap();
 }
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{day=Number(b.dataset.day);selected="";render()});
-async function share(){
- const url=itineraryUrl(location.href,lang);
- try{
-  if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(url.href);toast(t("分享連結已複製"));return}catch{}}
-  prompt(t("複製分享連結"),url.href);
- }catch(err){toast(t("無法建立分享連結"))}
-}
-$("#share").onclick=$("#shareTop").onclick=share;
 function start(){
  localizeStatic();
  for(const [key,title,url] of photoSources){const li=node("li");li.append(link(title,url,""));$("#sources").append(li)}

@@ -56,7 +56,7 @@ assert.equal(portuguese.run('typeof move'),"undefined");
 assert.equal(portuguese.run('placeFor(trip.days[0][3])'),"臺南 赤崁樓");
 assert.doesNotMatch(source("index.html"),/<(?:input|select|textarea|dialog)\b|id="(?:add|editTop|editToggle|import|reset)"/);
 assert.doesNotMatch(source("app.js"),/localStorage|dragstart|canEdit|editForm/);
-console.log("Passed: language toggle, URL aliases and fallbacks, 23 bilingual events, canonical sharing and read-only itinerary.");
+console.log("Passed: language toggle, URL aliases and fallbacks, 23 bilingual events, canonical language URLs and read-only itinerary.");
 
 assert.equal(portuguese.run("state.hotel"),"煙波飯店台南館");
 assert.equal(portuguese.run('mapUrlFor(state.days[0].find(e=>e.id==="hotel"))'),"https://maps.app.goo.gl/ym69YKj33KyAu7CP7");
@@ -97,3 +97,7 @@ assert.equal(portuguese.run('eventText(state.days[0].find(e=>e.id==="chihkan"),"
 assert.doesNotMatch(source("index.html"),/bagStatus|hotelStatus|id="export"|每人全票試算/);
 assert.doesNotMatch(source("app.js"),/bagStatus|hotelStatus|#export|行李怎麼處理？是否方便攜帶？/);
 assert.match(source("app.js"),/callout.hidden=day===0/);
+
+assert.doesNotMatch(source("index.html"),/id="share(?:Top)?"|id="toast"|分享行程|複製分享連結/);
+assert.doesNotMatch(source("app.js"),/navigator\.clipboard|function share\(|#share|#toast/);
+console.log("Passed: all sharing buttons and their handlers removed; language URL selection preserved.");
