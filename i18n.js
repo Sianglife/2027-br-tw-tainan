@@ -22,11 +22,6 @@ function languageToggle(language) {
   : {label:"PT", target:"pt-BR", title:"Mudar para português (Brasil)", locale:"pt-BR"};
 }
 const ptBR = {
- "放行李版本":"Roteiro com parada para deixar a bagagem",
- "學生5折":"50% de desconto para estudantes",
- "潮州 → 七堵":"Chaozhou → Qidu",
- "潮州 → 后里":"Chaozhou → Houli",
- "公車路線 {n}":"Trajeto de ônibus {n}",
  "天氣預報":"Previsão do tempo",
  "01/02–01/05":"02/01–05/01",
  "前兩天雲林行程":"Dois dias anteriores em Yunlin",
@@ -141,10 +136,9 @@ function t(key, values = {}) {
 
 // Match published event fields to their Portuguese translations.
 const translatedTrip = {
- train:["Dounan – Tainan · Trem expresso Tze-Chiang nº 105","Partida de Dounan às 10:30 e chegada à estação de Tainan às 11:26.",""],
- station:["Estação de Tainan","Chegada à estação de Tainan e preparação para pegar o ônibus até o hotel.",""],
- bus_to_hotel:["Ônibus até o Lakeshore Hotel Tainan para deixar a bagagem","Pegar o ônibus da estação de Tainan até o Lakeshore Hotel Tainan.",""],
- luggage_drop:["Deixar a bagagem no Lakeshore Hotel Tainan","Deixar a bagagem antes de seguir para o almoço.",""],
+ train:["Trem expresso Tze-Chiang nº 105","Partida às 10:30 e chegada à estação de Tainan às 11:26.",""],
+ station:["Estação de Tainan","Chegada à cidade histórica e início da caminhada em direção à Torre Chihkan.","Cerca de 15 min a pé em direção à Torre Chihkan."],
+ pump:["Bomba d’água da época da administração japonesa","Uma pequena atração à beira da rua: podemos observar a bomba d’água da época da administração japonesa durante a caminhada.","Cerca de 5 min a pé até a Torre Chihkan."],
  chihkan:["Torre Chihkan (赤崁樓)","Conhecida anteriormente como Forte Provintia, construído durante o período holandês, passou por transformações nas épocas Qing e japonesa. Observe os vestígios das muralhas, os pavilhões e as diferentes camadas da história de Tainan.",""],
  temple:["Templo Oficial do Deus da Guerra e Grande Templo Datianhou","O primeiro é dedicado a Guan Yu, o Deus da Guerra. O Grande Templo Datianhou, antiga residência do príncipe de Ningjing, passou a ser dedicado a Mazu durante a dinastia Qing. Os dois templos revelam a religiosidade, as esculturas e a tradição de culto oficial da cidade.",""],
  lunch:["Almoço nos arredores da Torre Chihkan","Escolher livremente um lugar para almoçar perto da Torre Chihkan. O restaurante será combinado pelo grupo.",""],
@@ -162,11 +156,8 @@ const translatedTrip = {
  anping:["Forte de Anping (安平古堡)","Antigo Forte Zeelandia, construído pelos holandeses no século XVII. As muralhas de tijolos remanescentes e a torre de observação reconstruída revelam diferentes períodos da história de Anping.",""],
  oldstreet:["Rua histórica de Anping / sopa de carne bovina / almoço","Passear pelas pequenas ruas e lojas de Anping e escolher sopa de carne bovina ou outra opção de almoço conforme a situação no local.","Decidiremos onde comer na hora."],
  anpingtemple:["Templo Kaitai Tianhou de Anping","Importante centro de devoção a Mazu em Anping, cuja história reflete a ligação entre a comunidade portuária e a cultura marítima.",""],
- waterfront:["Cais de lazer de Anping","Apreciar a paisagem do porto de Anping ao longo do cais.",""],
- bus_back_to_hotel:["Ônibus de volta ao Lakeshore Hotel Tainan para buscar a bagagem","Voltar de Anping para o Lakeshore Hotel Tainan.",""],
- luggage_pickup:["Buscar a bagagem no Lakeshore Hotel Tainan","Retirar a bagagem deixada no hotel.",""],
- bus_to_station:["Ônibus até a estação de Tainan","Pegar o ônibus do Lakeshore Hotel Tainan até a estação de Tainan.",""],
- return:["Estação de Tainan","Chegada à estação de Tainan e preparação para pegar o trem de volta a Dounan.",""]
+ waterfront:["Parque Histórico à Beira-Mar / Parque Anyi","Passear pelas áreas verdes e trilhas à beira do porto, apreciando a paisagem e desacelerando.",""],
+ return:["Viagem de volta","O trem de volta ainda não foi definido; veja abaixo as alternativas de Tainan para Dounan.",""]
 };
 const originalEvents = new Map(trip.days.flat().map(event => [event.id, event]));
 const localizedFields = ["name", "desc", "note"];
